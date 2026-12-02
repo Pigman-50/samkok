@@ -304,6 +304,17 @@ details.fold>summary small{font-family:var(--body);font-weight:400;font-size:12.
 .gtabs{margin:10px 0 10px}
 .map-wrap{height:min(58vh,520px);overflow:auto;border:1.5px solid var(--ink);background:#e9dcbf;position:relative;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
 .donate{text-align:center}.donate p{margin:8px 0;line-height:1.6}.donate img{width:min(280px,80%);display:block;margin:10px auto;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.15)}.donate .btn{margin-top:10px;width:100%}
+.xfer .xf-box{border:1px solid var(--line,#c9b79a);border-radius:6px;padding:10px 12px;margin:10px 0;display:grid;gap:8px}.xfer textarea{width:100%;box-sizing:border-box;font:12px/1.4 monospace;padding:8px;border:1px solid var(--line,#c9b79a);border-radius:4px;background:#fffdf7;word-break:break-all}.xfer .xf-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.xfer .btn{width:100%}
+.pol{margin:8px 0 10px;border:1px solid var(--line,#c9b79a);border-radius:6px;padding:8px 10px;background:rgba(255,255,255,.3)}
+.pol-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}.pol-h span{font-size:11.5px;opacity:.7}
+.pol-b{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:6px 0}
+.pol-b button{border:1.5px solid var(--line,#c9b79a);background:transparent;border-radius:5px;padding:5px 2px;font:inherit;font-size:11.5px;line-height:1.2;color:inherit;cursor:pointer;display:grid;justify-items:center;gap:2px;min-height:48px}
+.pol-b button i{font-style:normal;font-size:17px}.pol-b button.on{border-color:var(--red,#9b2c22);background:var(--red,#9b2c22);color:#fff}.pol-b button:disabled{opacity:.38;cursor:not-allowed}
+.pol-d{font-size:12px;line-height:1.5;opacity:.85}.pol-c{color:var(--red,#9b2c22)}
+.donate-box{margin:14px 0;padding:14px 16px;border:2px solid var(--red,#9b2c22);background:rgba(155,44,34,.06);border-radius:6px;text-align:center}
+.donate-box .db-t{font-weight:800;font-size:17px;color:var(--red,#9b2c22)}.donate-box .db-s{font-size:13.5px;line-height:1.55;margin:4px 0 10px;opacity:.85}.donate-box .btn{width:100%}
+.donate-box.end{display:flex;gap:12px;align-items:center;text-align:left}.donate-box.end img{width:104px;flex:none;border-radius:6px;cursor:pointer}
+.donate-ico{color:var(--red,#9b2c22);border-color:var(--red,#9b2c22)!important;animation:dpulse 3s ease-in-out 2}@keyframes dpulse{50%{transform:scale(1.12)}}
 .donate-btn{color:var(--red,#9b2c22)!important;border-color:var(--red,#9b2c22)!important}.donate-btn small{opacity:.7;font-size:12px;margin-left:6px}
 .dyn-p{border:1.5px solid var(--ink);padding:10px 12px;margin:8px 0 4px;background:rgba(255,255,255,.25)}
 .dyn-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}.dyn-h b{font-size:17px;color:var(--red,#9b2c22)}.dyn-h span{font-size:12.5px;opacity:.75}
@@ -420,13 +431,14 @@ details.fold>summary small{font-family:var(--body);font-weight:400;font-size:12.
 /* ยอดผู้เล่นหน้าแรก */
 .play-count{text-align:center;font-size:13.5px;color:var(--ink3);margin:-4px 0 14px}
 .play-count b{color:var(--red);font-family:var(--serif);font-weight:700}
-.heir-pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-2px 2px 6px;font-size:13px}.heir-pick .chip{border:1px solid var(--line,#c9b79a);background:transparent;border-radius:14px;padding:4px 10px;font:inherit;cursor:pointer;color:inherit}.heir-pick .chip.on{background:var(--red,#9b2c22);color:#fff;border-color:transparent}
+.heir-pick{display:grid;grid-template-columns:1fr;gap:8px;margin:2px 0 8px;font-size:13px}.hp-h{font-size:13px;opacity:.75}.hp-card{display:block;width:100%;text-align:left;border:1.5px solid var(--line,#c9b79a);background:rgba(255,255,255,.35);border-radius:6px;padding:9px 11px;font:inherit;color:inherit;cursor:pointer}.hp-card.on{border:2.5px solid var(--red,#9b2c22);background:rgba(155,44,34,.07)}.hp-n{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}.hp-n b{font-size:15.5px}.hp-n span{font-size:12px;opacity:.75}.hp-card.on .hp-n b{color:var(--red,#9b2c22)}.hp-st{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:7px 0 6px}.hp-st div{text-align:center}.hp-st i{font-style:normal;font-size:11px;opacity:.7;display:block}.hp-st em{display:block;height:4px;background:rgba(0,0,0,.1);margin:2px 0}.hp-st s{display:block;height:100%;background:var(--ink,#1c1713);text-decoration:none}.hp-st b{font-size:14px}.hp-tal{display:flex;flex-wrap:wrap;gap:4px}.hp-tal span{font-size:11.5px;border:1px solid currentColor;border-radius:10px;padding:1px 8px;opacity:.9}.hp-tal .none{opacity:.5;border-style:dashed}.hp-desc{margin-top:8px;padding-top:6px;border-top:1px dashed var(--line,#c9b79a);font-size:12px;line-height:1.5;opacity:.9}.hp-desc b{color:var(--red,#9b2c22)}.heir-pick .chip{border:1px solid var(--line,#c9b79a);background:transparent;border-radius:14px;padding:4px 10px;font:inherit;cursor:pointer;color:inherit}.heir-pick .chip.on{background:var(--red,#9b2c22);color:#fff;border-color:transparent}
 </style>
 </head>
 <body>
 <header class="bar"><div class="bar-in">
   <div class="seal" aria-hidden="true">三</div>
   <div class="bar-title" data-home role="button" tabindex="0">สามก๊ก: ลิขิตชะตาพันปี</div>
+  <button class="icon-btn donate-ico" id="btnDonateBar" aria-label="เลี้ยงชาผู้สร้างเกม" title="เลี้ยงชาผู้สร้างเกม">☕</button>
   <button class="icon-btn" id="btnSound" aria-label="เสียง"></button>
   <button class="icon-btn" data-home aria-label="หน้าแรก"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></button>
 </div></header>
@@ -447,8 +459,12 @@ details.fold>summary small{font-family:var(--body);font-weight:400;font-size:12.
     <button class="btn red" id="btnNew"><span>จุติชาติใหม่</span><span class="r">เลือกยุคและความยาก</span></button>
     <button class="btn" id="btnDaily"><span>ชะตาประจำวัน</span><span class="r"></span></button>
     <div class="row"><button class="btn ghost" id="btnArc">หอจดหมายเหตุ</button><button class="btn ghost" id="btnBoard">ทำเนียบอันดับ</button></div>
-    <button class="btn ghost" id="btnHow">วิธีเล่น</button>
-    <button class="btn ghost donate-btn" id="btnDonate">☕ เลี้ยงชาขุนพล <small>สนับสนุนผู้สร้างเกม</small></button>
+    <div class="row"><button class="btn ghost" id="btnHow">วิธีเล่น</button><button class="btn ghost" id="btnXfer">ย้ายเครื่อง</button></div>
+  </div>
+  <div class="donate-box" id="donateTitle">
+    <div class="db-t">☕ เกมนี้ฟรี ไม่มีโฆษณา</div>
+    <div class="db-s">ทำคนเดียว ถ้าสนุก เลี้ยงชาผู้สร้างได้ตามใจ ทุกแก้วกลายเป็นการ์ดและยุคใหม่</div>
+    <button class="btn red" id="btnDonate"><span>☕ เลี้ยงชาขุนพล</span><span class="r">สแกน QR พร้อมเพย์</span></button>
   </div>
   <div class="glory" id="gloryBox"></div>
   <div class="stats-strip" id="titleStats"></div>
@@ -497,6 +513,7 @@ details.fold>summary small{font-family:var(--body);font-weight:400;font-size:12.
     <div class="year"><b id="whoYear"></b><span id="whoAge"></span><div class="hpmini" title="สุขภาพ"><span id="whoHp"></span></div></div>
   </div>
   <div class="res-strip" id="resStrip"></div>
+  <div id="polBar"></div>
   <div id="stage"></div>
   <div class="tabs gtabs" id="gTabs"></div>
   <div id="p_map">
@@ -534,12 +551,17 @@ details.fold>summary small{font-family:var(--body);font-weight:400;font-size:12.
   <div class="metrics" id="endMetrics"></div>
   <div id="endAch"></div>
   <div id="endDyn"></div>
+  <div class="donate-box end" id="donateEnd">
+    <img id="donateEndQr" alt="QR พร้อมเพย์">
+    <div><div class="db-t">ชอบชีวิตนี้ไหม? เลี้ยงชาขุนพลสักแก้ว</div>
+    <div class="db-s">เกมฟรี ไม่มีโฆษณา อยู่ได้ด้วยแรงสนับสนุนของผู้เล่น สแกน QR นี้ได้เลย หรือกดเพื่อดูรูปใหญ่</div>
+    <button class="btn red" id="btnDonateEnd"><span>☕ เลี้ยงชา</span><span class="r">ขยาย QR</span></button></div>
+  </div>
   <div class="menu">
     <button class="btn red" id="btnHeir"><span>สืบสกุลต่อเป็นทายาท</span><span class="r"></span></button>
     <div class="heir-pick hidden" id="heirPick"></div>
     <p class="muted hidden" id="heirNote" style="font-size:13.5px;margin:-4px 2px 4px"></p>
     <button class="btn primary" id="btnShare"><span>แชร์การ์ดพงศาวดาร</span><span class="r">รูปพร้อมโพสต์</span></button>
-    <button class="btn ghost donate-btn" id="btnDonateEnd">☕ ชอบชีวิตนี้ไหม? เลี้ยงชาขุนพลสักแก้ว</button>
   </div>
   <div class="sec-h" style="margin-top:8px">ทำเนียบอันดับ <small id="lbState"></small></div>
   <div class="lb-form" id="lbForm"><input id="lbName" maxlength="20" placeholder="ชื่อที่จะจารึก" autocomplete="nickname"><button class="btn primary" id="lbSend">จารึก</button></div>
@@ -1436,14 +1458,18 @@ const HIST_EVENTS = [
       { t: "ปฏิเสธอย่างสุภาพ เรื่องในวังไม่ใช่ที่ของเรา", h: "ปลอดภัย",
         ok: { txt: "คุณกลับบ้านนอนหลับสบาย ขณะที่เมืองหลวงพลิกโฉมในคืนเดียว", st: { health: 3 } } }
     ] },
-  { id: "h_196_factions", minY: 195, maxY: 199, minAge: 16, req: s => !s.flags.foundedFaction,
+  { id: "h_196_factions", minY: 195, maxY: 199, minAge: 16, req: s => !s.flags.foundedFaction && !isRuler(s),
     badge: "ค.ศ. 196 · เลือกนายเหนือหัว", title: "สามเทียบเชิญบนโต๊ะเดียวกัน",
     body: "โจโฉอัญเชิญฮ่องเต้ไปฮูโต๋และรับคนเก่งไม่ดูชาติกำเนิด ซุนเซ็กรุกกังตั๋งด้วยทัพหนุ่มฮึกเหิม ส่วนเล่าปี่ระหกระเหินแต่ได้ใจคน ทูตทั้งสามฝ่ายรออยู่หน้าบ้าน",
     npc: { name: "ทูตผู้ถือเทียบเชิญ", role: "สามแคว้นแย่งตัวคนเก่ง", seed: 18, gender: "M", type: "scholar" },
     choices: [
       { t: "ขึ้นเหนือไปรับใช้โจโฉที่ฮูโต๋", h: "วุยก๊ก — เลื่อนยศตามผลงาน", ok: { faction: "วุยก๊ก", txt: "โจโฉมองคุณตั้งแต่หัวจรดเท้าแล้วยิ้ม “คนเก่งไม่ควรอยู่ในชนบท” คุณได้งานสำคัญทันที", st: { command: 4, politics: 5 }, rank: 1, bond: { caocao: 2 } } },
       { t: "ติดตามเล่าปี่ ฟื้นฟูราชวงศ์ฮั่น", h: "จ๊กก๊ก — ลำบาก แต่ได้มิตรแท้", ok: { faction: "จ๊กก๊ก", txt: "เล่าปี่กุมมือคุณแน่น แม้ยังไม่มีเมืองให้อยู่เป็นหลักแหล่ง แต่ทุกคนในค่ายเป็นเหมือนครอบครัว", st: { charisma: 7, martial: 3 }, bond: { liubei: 2, guanyu: 1, zhangfei: 1 } } },
-      { t: "ล่องใต้ไปกังตั๋งกับตระกูลซุน", h: "ง่อก๊ก — แดนอุดม มั่นคง", ok: { faction: "ง่อก๊ก", txt: "กังตั๋งอุดมด้วยแม่น้ำและข้าว คุณได้ดูแลทัพเรือและหัวเมืองริมแยงซี", st: { strategy: 5, health: 4 }, bond: { sunquan: 2, zhouyu: 1 } } }
+      { t: "ล่องใต้ไปกังตั๋งกับตระกูลซุน", h: "ง่อก๊ก — แดนอุดม มั่นคง", ok: { faction: "ง่อก๊ก", txt: "กังตั๋งอุดมด้วยแม่น้ำและข้าว คุณได้ดูแลทัพเรือและหัวเมืองริมแยงซี", st: { strategy: 5, health: 4 }, bond: { sunquan: 2, zhouyu: 1 } } },
+      { t: "ภักดีต่อนายเดิม ส่งเทียบเชิญคืนทั้งสามฉบับ", h: "คงสังกัดเดิม · ได้ชื่อว่ามีสัจจะ", need: s => !!s.lord,
+        ok: { txt: "", fn: s => { addStats(s, { charisma: 3 }); return `คุณคืนเทียบเชิญทั้งสามพร้อมคำขอบคุณ ข่าวว่าคนของ${s.faction || "นายเดิม"}ไม่ยอมเปลี่ยนนายแพร่ไปทั่ว นายของคุณไว้ใจคุณมากขึ้น`; } } },
+      { t: "ยังไม่ผูกตัวกับใคร ขอเดินทางของตัวเองต่อไป", h: "อยู่อย่างอิสระ · รอโอกาสที่ดีกว่า", need: s => !s.lord,
+        ok: { txt: "คุณรินสุราให้ทูตทั้งสามแล้วตอบว่าวันนี้ยังไม่ถึงเวลา ทูตจากไปพร้อมความเสียดาย แต่ชื่อของคุณถูกจดไว้ในบันทึกของทั้งสามแคว้น", st: { strategy: 3, charisma: 1 } } }
     ] },
   { id: "h_198_xiapi", minY: 198, maxY: 199, minAge: 18, req: s => s.rank >= 2,
     badge: "ค.ศ. 198 · เมืองแห้ฝือแตก", title: "ลิโป้ถูกมัดคุกเข่าหน้าประตูขาว",
@@ -5944,6 +5970,498 @@ POOL_EVENTS.push(...JIN_CARDS);
 })));
 
 /* ===================================================================
+ * POLICY — นโยบายช่วงนี้ (ผู้เล่นเลือกเองว่าจะเน้นอะไร เปลี่ยนได้ปีละครั้ง)
+ * แต่ละบทบาทมี 4 ปุ่ม: ⚖️ สมดุล + 3 ทาง ทุกทางมีของดีและราคาที่ต้องจ่าย
+ *  - การ์ดที่ติดป้ายนโยบาย (pol) ออกบ่อยขึ้นราว 2.2 เท่า (ดู polMult ใน pickEvent)
+ *  - policyTick: ผลทุกครึ่งปี
+ *  - การ์ดใหม่ชุด a_p_*: ไล่ตีต่อ เมืองยอมสวามิภักดิ์ ก๊กข้างเคียงล่ม ซ่องสุมกำลังแยกตัว รวมพรรคพวกจนชาวเมืองเชิญ ฯลฯ
+ * =================================================================== */
+const POLICIES = {
+  ruler: [
+    { id: "bal", ico: "⚖️", name: "สมดุล", desc: "ไม่เน้นด้านไหน ไม่มีโบนัสและไม่เสียอะไร" },
+    { id: "expand", ico: "⚔️", name: "ขยายอิทธิพล", desc: "การ์ดตีเมือง ไล่ตีต่อ เมืองยอมสวามิภักดิ์ ออกบ่อยขึ้น · ทัพฟื้นเร็ว ขวัญดี", cost: "ก๊กข้างเคียงระแวง ความสงบในเมืองลด ใช้เสบียงมาก" },
+    { id: "army", ico: "🛡️", name: "พัฒนากองทัพ", desc: "การ์ดฝึกทหาร หาขุนพล ม้าและอาวุธ ออกบ่อยขึ้น · ทหารเพิ่มทุกครึ่งปี", cost: "ใช้เงินมาก ชาวบ้านบ่นเรื่องเกณฑ์ทหาร" },
+    { id: "city", ico: "🏯", name: "พัฒนาเมือง", desc: "การ์ดเก็บเกี่ยว การค้า ชลประทาน สำนักศึกษา ออกบ่อยขึ้น · เงิน ประชากร ความสงบเพิ่ม", cost: "ทหารโตช้า ก๊กอื่นมองว่าอ่อนแอ น่าตี" }
+  ],
+  serve: [
+    { id: "bal", ico: "⚖️", name: "สมดุล", desc: "ไม่เน้นด้านไหน ไม่มีโบนัสและไม่เสียอะไร" },
+    { id: "rise", ico: "🎖️", name: "ไต่เต้าในราชสำนัก", desc: "การ์ดภารกิจจากนาย ประชุมขุนนาง งานเลี้ยง ออกบ่อยขึ้น · ผลงานและเครือข่ายขุนนางเพิ่ม (ทายาทได้ยศเริ่มต้นสูงขึ้น)", cost: "ขุนนางคู่แข่งอิจฉา ถูกใส่ร้ายบ่อยขึ้น ใช้เงินกับของขวัญ" },
+    { id: "war", ico: "⚔️", name: "อาสาออกศึก", desc: "การ์ดศึก ดวลขุนพล ทัพหน้า ของยึดหลังศึก ออกบ่อยขึ้น · ฝีมือรบและชื่อเสียงโตเร็ว", cost: "บาดเจ็บหรือตายในสนามรบได้" },
+    { id: "plot", ico: "🐉", name: "ซ่องสุมกำลัง", desc: "สะสมทหารลับ ผูกใจนายทหาร · เมื่อพร้อมจะมีโอกาสแยกตัวตั้งแคว้นของตัวเอง", cost: "นายเริ่มระแวง ถ้าถูกจับได้อาจถูกปลดหรือถูกประหาร" }
+  ],
+  free: [
+    { id: "bal", ico: "⚖️", name: "สมดุล", desc: "ไม่เน้นด้านไหน ไม่มีโบนัสและไม่เสียอะไร" },
+    { id: "study", ico: "📜", name: "แสวงหาวิชา", desc: "การ์ดอาจารย์ สำนักดาบ ตำราโบราณ ถ้ำ ออกบ่อยขึ้น · ค่าพลังโตเร็ว", cost: "เงินไม่เข้า ชื่อเสียงโตช้า" },
+    { id: "trade", ico: "💰", name: "ค้าขายหาทรัพย์", desc: "การ์ดคาราวาน ตลาดม้า เส้นทางการค้า ออกบ่อยขึ้น · มีรายได้ทุกครึ่งปี", cost: "โจรดักปล้น คนดูแคลนว่าเป็นพ่อค้า" },
+    { id: "band", ico: "🗡️", name: "รวมพรรคพวก", desc: "การ์ดปราบโจร ผู้กล้ามาสมัคร ชาวบ้านมาขอพึ่ง ออกบ่อยขึ้น · มีกองอาสาของตัวเอง ชาวเมืองอาจเชิญเป็นผู้นำ", cost: "มีศัตรูเยอะ ก๊กใหญ่ระแวง" }
+  ]
+};
+/* การ์ดเดิมที่เข้าแต่ละนโยบาย (การ์ดใหม่ใส่ pol เอง) */
+const POL_TAGS = {
+  expand: "a_r_expand a_mp_bandit a_mp_collapse a_d_joint a_r_defeated_army a_r_spy a_d_defect a_d_border",
+  army: "a_r_conscript a_r_militia a_r_mercs a_r_officer a_r_hero_seek a_r_garrison a_r_fame_volunteers a_r_fort a_n_r_navy a_n_r_general_quarrel a_n_r_veteran_pension a_j_ruler_tribes",
+  city: "a_r_harvest a_r_tuntian a_mp_trade a_mp_famine a_n_r_census_tax a_n_r_locusts a_n_r_school a_n_r_coin a_n_r_capital_move a_n_r_widow_petition a_j_refugees a_r_envoy a_d_council a_d_tribute",
+  rise: "a_l_mission a_l_mission2 a_l_promote_test a_l_court_debate a_l_govern a_n_l_census a_n_l_examiner a_n_l_reform a_n_l_envoy_feast a_n_l_court_poem a_n_l_prince_tutor a_n_l_rival_promotion a_j_ninegrade p_clique p_slander a_l_frame",
+  war: "a_l_campaign a_l_reinforce a_n_l_scout a_n_l_drill a_n_l_deserters a_n_l_old_enemy_surrender a_g_convoy a_g_ford a_g_relief a_g_nightraid a_g_bridgeduel a_g_mutiny a_g_deserter a_g_dam a_g_snow a_g_traitorgate a_w_xianbei a_w_qiang a_s_nanman a_u_shanyue a_u_pirates a_j_northern_exp p_duel_camp p_night_raid",
+  plot: "a_l_rebel a_l_defect a_l_succession a_l_suspicion p_poach_lord",
+  study: "a_n_f_hermit_scholar a_n_f_monastery a_n_f_herbalist a_n_f_old_soldier a_n_f_wrestle_fair a_f_tourney x_cave x_ruin x_tomb x_wreck p_relic_random_gift",
+  trade: "a_f_caravan a_mf_caravan a_n_f_salt a_n_f_tea_merchant a_n_f_gamble_den a_n_f_ferry a_f_road a_n_f_fortune p_bandits p_river_pirates",
+  band: "a_f_recruit_call a_f_followers a_f_bandit_camp a_f_seize a_f_village_guard a_f_yellow_remnant a_f_wanderer a_f_refugees a_mf_invite a_mf_bandit a_mf_recruit a_mf_refugee a_n_f_bounty a_n_f_veteran_band a_n_f_orphans"
+};
+const POL_OF = {};
+Object.keys(POL_TAGS).forEach(p => POL_TAGS[p].split(" ").forEach(id => (POL_OF[id] = POL_OF[id] || []).push(p)));
+
+function policyRole(s) {
+  if (!s || !s.adult) return null;
+  if (isRuler(s)) return "ruler";
+  return s.lord ? "serve" : "free";
+}
+function curPolicy(s) {
+  const role = policyRole(s);
+  if (!role) return null;
+  if (s.polRole !== role) { s.polRole = role; s.policy = "bal"; s.polSince = s.year - 1; }  // บทบาทเปลี่ยน → กลับไปสมดุล เปลี่ยนได้ทันที
+  return POLICIES[role].find(p => p.id === s.policy) || POLICIES[role][0];
+}
+function canChangePolicy(s) { return s.polSince == null || s.year >= s.polSince + 1; }
+function setPolicy(s, id) {
+  const role = policyRole(s); if (!role || !canChangePolicy(s)) return false;
+  if (!POLICIES[role].some(p => p.id === id) || s.policy === id) return false;
+  s.policy = id; s.polSince = s.year;
+  addLog(s, `ปรับนโยบายเป็น “${POLICIES[role].find(p => p.id === id).name}”`, true);
+  return true;
+}
+/* ตัวคูณน้ำหนักการ์ด */
+function polMult(s, e) {
+  const p = s.policy; if (!p || p === "bal" || s.polRole !== policyRole(s)) return 1;
+  if (e.pol ? e.pol.includes(p) : (POL_OF[e.id] || []).includes(p)) return 2.2;
+  return 1;
+}
+const polOn = (s, id) => s.adult && s.policy === id && s.polRole === policyRole(s);
+
+/* ผลทุกครึ่งปี */
+function policyTick(s, notes) {
+  const pol = curPolicy(s); if (!pol || pol.id === "bal") return;
+  const own = typeof citiesOf === "function" ? citiesOf("player") : [];
+  const note = t => { if (notes && (s.half || 0) === 0) notes.push(t); };
+  switch (pol.id) {
+    case "expand":
+      s.morale = clamp((s.morale || 50) + 3, 5, 100);
+      if (s.troops > 0) s.troops = Math.round(s.troops * 1.04);
+      s.food = Math.max(0, (s.food || 0) - Math.ceil(s.troops / 1500));
+      own.forEach(c => c.order = clamp(c.order - 1.5, 0, 100));
+      if (R() < 0.25) { const ns = new Set(); own.forEach(c => ROADS[c.id].forEach(n => { const o = W.cities[n].owner; if (!["player", "none"].includes(o)) ns.add(o); })); ns.forEach(f => { if (!noRel(f)) W.rel[f] = clamp((W.rel[f] || 0) - 2, -100, 100); }); }
+      break;
+    case "army": {
+      const add = Math.round(120 + own.reduce((a, c) => a + c.pop, 0) * 0.002);
+      const cost = Math.ceil(add / 25);
+      if (s.gold >= cost) { s.gold -= cost; s.troops += add; note(`นโยบายพัฒนากองทัพ: ทหาร +${fmt(add)} (ค่าใช้จ่าย ${cost} ตำลึง)`); }
+      s.morale = clamp((s.morale || 50) + 1, 5, 100);
+      own.forEach(c => c.order = clamp(c.order - 0.8, 0, 100));
+      break; }
+    case "city": {
+      const g = Math.round(own.reduce((a, c) => a + c.pop, 0) / 9000);
+      s.gold += g;
+      own.forEach(c => { c.order = clamp(c.order + 2, 0, 100); c.pop = Math.round(Math.min(c.pop * 1.006, (c.pop0 || c.pop) * 1.4)); });
+      if (s.troops > 0) s.troops = Math.round(s.troops * 0.99);
+      note(`นโยบายพัฒนาเมือง: รายได้ +${g} ตำลึง ความสงบทุกเมืองดีขึ้น`);
+      break; }
+    case "rise":
+      s.merit = (s.merit || 0) + 1; s.network = (s.network || 0) + (R() < 0.35 ? 1 : 0);
+      s.gold = Math.max(0, s.gold - 6);
+      if (s.merit >= 4 + s.rank * 2 && s.rank < 6) { s.merit = 0; promoteRank(s, 1); note(`ผลงานสะสมจนได้เลื่อนยศเป็น “${rankLabel(s)}”`); }
+      break;
+    case "war":
+      if (R() < 0.5) addStats(s, { martial: 1 }); if (R() < 0.5) addStats(s, { command: 1 });
+      s.merit = (s.merit || 0) + 0.5; s.morale = clamp((s.morale || 50) + 1, 5, 100);
+      break;
+    case "plot":
+      s.plot = Math.min(100, (s.plot || 0) + 5 + Math.round(s.stats.charisma / 25));
+      s.secret = (s.secret || 0) + Math.round(60 + s.stats.command * 2);
+      s.gold = Math.max(0, s.gold - 5);
+      break;
+    case "study": {
+      const ks = ["martial", "command", "strategy", "politics", "charisma"], a = rpick(ks), b = rpick(ks);
+      const d = {}; d[a] = 2; d[b] = (d[b] || 0) + 1; addStats(s, d);
+      s.gold = Math.max(0, s.gold - 3);
+      break; }
+    case "trade": {
+      const g = Math.round(14 + s.stats.politics / 5 + s.stats.charisma / 10);
+      s.gold += g; note(`นโยบายค้าขาย: รายได้ +${g} ตำลึง`);
+      break; }
+    case "band": {
+      const add = Math.round(40 + Math.max(0, s.fame) * 4 + s.stats.charisma);
+      s.troops += add; s.food = Math.max(0, (s.food || 0) - 1);
+      if (R() < 0.5) addFame(s, 1);
+      note(`นโยบายรวมพรรคพวก: มีคนมาร่วมกองอาสา +${fmt(add)} คน`);
+      break; }
+  }
+}
+
+/* ---------- เครื่องมือของการ์ด ---------- */
+function takeCityP(s, cid, note) {
+  const c = W.cities[cid], from = c.owner;
+  foundRealm(s); c.owner = "player"; c.touched = true; syncFaction(s);
+  if (!["none", "player"].includes(from) && !noRel(from)) W.rel[from] = clamp((W.rel[from] || 0) - 15, -100, 100);
+  addNews(s.year, `${cn(cid)}${note || "ตกเป็นของ"}${W.playerName}`, true);
+  s.peakLands = Math.max(s.peakLands || 0, citiesOf("player").length);
+}
+function nbrTargets(s, from) {
+  const src = from ? [from] : citiesOf("player").map(c => c.id), cand = new Set();
+  src.forEach(id => ROADS[id].forEach(n => { if (W.cities[n].owner !== "player") cand.add(n); }));
+  return Array.from(cand);
+}
+function smallNbrFaction(s) {
+  const fs = new Set(); nbrTargets(s).forEach(id => { const o = W.cities[id].owner; if (o !== "none") fs.add(o); });
+  return Array.from(fs).filter(f => citiesOf(f).length <= 3 && factionPower(f) < s.troops * 1.3 + citiesOf("player").reduce((a, c) => a + c.troops, 0) * 0.5)[0] || null;
+}
+const halfNow = s => s.year * 2 + (s.half || 0);
+/* เมืองที่ลูกน้องคุมอยู่ (สำหรับแยกตัว): เมืองที่ปกครอง หรือเมืองที่ประจำอยู่ */
+function plotCity(s) {
+  if (s.gov && W.cities[s.gov.id] && W.cities[s.gov.id].owner === s.lord) return s.gov.id;
+  if (W.cities[s.loc] && W.cities[s.loc].owner === s.lord) return s.loc;
+  return null;
+}
+function inviteCity(s) {
+  const pool = [s.loc].concat(ROADS[s.loc] || []).filter(id => W.cities[id] && W.cities[id].owner !== "player" && (W.cities[id].owner === "none" || (W.cities[id].order < 55 && citiesOf(W.cities[id].owner).length >= 3)));
+  return pool.sort((a, b) => W.cities[a].order - W.cities[b].order)[0] || null;
+}
+
+const POL_CARDS = [
+  /* ===================== เจ้าแคว้น · ขยายอิทธิพล ===================== */
+  { id: "a_p_chase", pol: ["expand"], repeat: 1, noCap: true, weight: 2.5,
+    req: s => isRuler(s) && polOn(s, "expand") && s.lastWin && halfNow(s) - s.lastWin.h <= 1 && s.troops >= 400 && nbrTargets(s, s.lastWin.cid).length > 0,
+    prio: 0.55,
+    setup: s => { const t = nbrTargets(s, s.lastWin.cid).sort((a, b) => W.cities[a].troops - W.cities[b].troops)[0]; return t ? { cid: t } : false; },
+    badge: s => `${W.playerName} · ไล่ตีต่อ`, title: s => `ทัพข้าศึกแตกหนีไปทาง${cn(s.ctx.cid)}`,
+    body: s => { const c = W.cities[s.ctx.cid]; return `หลังยึด${cn(s.lastWin.cid)}ได้ ทหารข้าศึกที่แตกพ่ายหนีเข้า${cn(s.ctx.cid)}ของ${fnm(s, c.owner)} ซึ่งมีทหารรักษาเมือง ${fmt(c.troops)} นาย แม่ทัพหน้าขอไล่ตามไปทันทีก่อนที่พวกมันจะตั้งตัวได้ ทัพเรามี ${fmt(s.troops)} นาย ขวัญกำลังใจ ${s.morale}`; },
+    choices: [
+      { t: "ไล่ตามไปตีทันที", h: "ไปเลือกแผนรบ · ทหารเหนื่อยแต่ข้าศึกยังไม่ตั้งตัว", amb: true, ok: { txt: "กลองศึกดังไม่ขาดสาย ทัพหน้าไล่ตามธงข้าศึกไปติด ๆ", fn: s => { W.cities[s.ctx.cid].troops = Math.round(W.cities[s.ctx.cid].troops * 0.75); goBattle()(s); }, next: "c_battle" } },
+      { t: "ส่งทูตขู่ให้ยอมแพ้", h: "วัดบารมี (ชื่อเสียง ขนาดทัพช่วย)", chanceFn: s => clamp(20 + (s.stats.charisma - 50) * 0.6 + s.fame / 3 + (s.troops / Math.max(1, W.cities[s.ctx.cid].troops) - 1) * 12, 5, 85),
+        ok: { fn: s => { takeCityP(s, s.ctx.cid, "ยอมแพ้ต่อ"); W.cities[s.ctx.cid].troops = Math.round(W.cities[s.ctx.cid].troops * 0.6); W.cities[s.ctx.cid].order = 40; s.lastWin = { h: halfNow(s), cid: s.ctx.cid }; return `เจ้าเมือง${cn(s.ctx.cid)}เปิดประตูยอมแพ้ แผ่นดินของคุณมี ${citiesOf("player").length} หัวเมืองแล้ว`; } },
+        fail: { txt: "เจ้าเมืองตัดหัวทูตแขวนบนกำแพง ทหารเราโกรธแค้น", fn: s => { s.morale = clamp(s.morale + 5, 5, 100); } } },
+      { t: "พักทัพ รวบรวมเชลยและเสบียง", h: "ขวัญ + ทหาร + เล็กน้อย", ok: { txt: "คุณสั่งตั้งค่ายพักสามวัน ทหารที่บาดเจ็บได้พักฟื้น", fn: s => { s.troops += 200; s.morale = clamp(s.morale + 4, 5, 100); } } }
+    ] },
+  { id: "a_p_submit", pol: ["expand"], repeat: 1.5, noCap: true, weight: 2,
+    req: s => isRuler(s) && polOn(s, "expand") && s.fame >= 12 && nbrTargets(s).some(id => W.cities[id].owner !== "none" && W.cities[id].troops < s.troops * 0.5),
+    prio: s => polOn(s, "expand") ? 0.14 : 0,
+    setup: s => { const t = nbrTargets(s).filter(id => W.cities[id].owner !== "none" && W.cities[id].troops < s.troops * 0.5).sort((a, b) => W.cities[a].troops - W.cities[b].troops)[0]; return t ? { cid: t } : false; },
+    badge: s => `${W.playerName} · เมืองขอสวามิภักดิ์`, title: s => `เจ้าเมือง${cn(s.ctx.cid)}ส่งคนมาลับ ๆ`,
+    body: s => `เจ้าเมือง${cn(s.ctx.cid)}ของ${fnm(s, W.cities[s.ctx.cid].owner)}เห็นทัพของคุณขยายใหญ่ทุกปี เขาส่งบุตรชายมาพร้อมตราเมือง ขอยกเมืองให้ แลกกับให้ตระกูลเขาปกครองต่อ ชื่อเสียงของคุณ (${s.fame}) ทำให้เขาเชื่อว่าคุณจะรักษาสัญญา`,
+    choices: [
+      { t: "รับไว้ ให้เขาปกครองต่อ", h: "ได้เมืองโดยไม่เสียเลือด · เจ้าของเดิมเคือง", ok: { fn: s => { takeCityP(s, s.ctx.cid, "ยอมสวามิภักดิ์ต่อ"); W.cities[s.ctx.cid].order = clamp(W.cities[s.ctx.cid].order + 5, 0, 100); return `${cn(s.ctx.cid)}เปลี่ยนธงเป็นของคุณโดยไม่เสียทหารสักนาย`; }, fame: 3 } },
+      { t: "รับเมือง แต่ส่งคนของเราไปปกครอง", h: "คุมเมืองได้แน่น · คนในเมืองไม่พอใจ", ok: { fn: s => { takeCityP(s, s.ctx.cid, "ยอมสวามิภักดิ์ต่อ"); W.cities[s.ctx.cid].order = clamp(W.cities[s.ctx.cid].order - 15, 0, 100); W.cities[s.ctx.cid].troops += 300; return `คุณส่งขุนพลคนสนิทไปคุม${cn(s.ctx.cid)} ชาวเมืองยังไม่ไว้ใจคนนอก`; } } },
+      { t: "ปฏิเสธ ไม่อยากเสียสัจจะกับเจ้านายเขา", h: "ชื่อเสียงด้านคุณธรรม", ok: { txt: "คุณส่งบุตรชายเจ้าเมืองกลับพร้อมของขวัญ เรื่องนี้แพร่ไปว่าคุณไม่รับคนทรยศ", fame: 4, st: { charisma: 2 } } }
+    ] },
+  { id: "a_p_collapse", pol: ["expand"], repeat: 2, noCap: true, weight: 2,
+    req: s => isRuler(s) && polOn(s, "expand") && s.troops >= 1500 && !!smallNbrFaction(s),
+    prio: s => polOn(s, "expand") ? 0.1 : 0,
+    setup: s => { const f = smallNbrFaction(s); return f ? { f } : false; },
+    badge: s => `${W.playerName} · ก๊กข้างเคียงกำลังล่ม`, title: s => `${fnm(s, s.ctx.f)}กำลังแตก`,
+    body: s => `${factionLeader(s.ctx.f, s.year)}เหลือเพียง ${citiesOf(s.ctx.f).length} หัวเมือง ทหารรวม ${fmt(factionPower(s.ctx.f))} นาย ขุนนางแตกเป็นฝ่าย บางคนแอบส่งจดหมายมาหาคุณ นี่อาจเป็นโอกาสเก็บหลายเมืองในศึกเดียว`,
+    choices: [
+      { t: "ยกทัพใหญ่เก็บทั้งแคว้น", h: "วัดนำทัพ · ได้สูงสุด 2 เมือง", chanceFn: s => clamp(35 + (s.stats.command - 50) * 0.7 + (s.troops / Math.max(1, factionPower(s.ctx.f)) - 1) * 20 + (s.morale - 50) / 3, 8, 88),
+        ok: { fn: s => { const cs = citiesOf(s.ctx.f).filter(c => nbrTargets(s).includes(c.id) || citiesOf("player").some(p => ROADS[p.id].includes(c.id))).slice(0, 2); cs.forEach(c => { takeCityP(s, c.id, "ถูกยึดโดย"); c.troops = Math.round(s.troops * 0.1); c.order = 35; }); s.troops = Math.round(s.troops * 0.8); s.lastWin = { h: halfNow(s), cid: cs.length ? cs[cs.length - 1].id : s.loc }; return `ทัพของคุณกวาดเมืองของ${fnm(s, s.ctx.f)}ได้ ${cs.length} หัวเมือง (${cs.map(c => cn(c.id)).join(", ")})`; }, fame: 6, deed: "กวาดแคว้นที่กำลังล่ม" },
+        fail: { txt: "ขุนนางที่สัญญาว่าจะเปิดประตูกลับคำ ทัพของคุณติดหน้ากำแพงจนต้องถอย", fn: s => { s.troops = Math.round(s.troops * 0.75); s.morale = clamp(s.morale - 10, 5, 100); } } },
+      { t: "เกลี้ยกล่อมขุนนางฝ่ายที่ส่งจดหมายมา", h: "ได้ 1 เมืองแน่นอน · ใช้เงิน 60", need: s => s.gold >= 60,
+        ok: { fn: s => { s.gold -= 60; const c = citiesOf(s.ctx.f).find(c => citiesOf("player").some(p => ROADS[p.id].includes(c.id))) || citiesOf(s.ctx.f)[0]; takeCityP(s, c.id, "เปลี่ยนข้างมาอยู่กับ"); return `เจ้าเมือง${cn(c.id)}เปิดประตูรับธงของคุณ`; } } },
+      { t: "รอให้มันล่มเอง", h: "", ok: { txt: "คุณเฝ้าดูอยู่ห่าง ๆ แคว้นนั้นยังประคองตัวต่อไปได้อีกพัก", st: { strategy: 1 } } }
+    ] },
+  { id: "a_p_overreach", pol: ["expand"], repeat: 2, weight: 1.6,
+    req: s => isRuler(s) && polOn(s, "expand") && citiesOf("player").length >= 4 && citiesOf("player").some(c => c.order < 40),
+    setup: s => { const c = citiesOf("player").filter(c => c.order < 40).sort((a, b) => a.order - b.order)[0]; return c ? { cid: c.id } : false; },
+    badge: s => `${W.playerName} · ราคาของการขยายแคว้น`, title: s => `ชาวเมือง${cn(s.ctx.cid)}ลุกฮือ`,
+    body: s => `แคว้นขยายเร็วเกินกว่าจะดูแลทั่วถึง ${cn(s.ctx.cid)}ซึ่งเพิ่งยึดมาได้ไม่นาน ความสงบเหลือ ${Math.round(W.cities[s.ctx.cid].order)} ชาวเมืองปิดประตูไล่ขุนนางของคุณออก`,
+    choices: [
+      { t: "ส่งทัพไปปราบ", h: "เสียทหาร · ความสงบกลับมา", need: s => s.troops >= 600, ok: { fn: s => { const n = Math.round(s.troops * 0.12); s.troops -= n; W.cities[s.ctx.cid].order = 55; return `กบฏถูกปราบลง เสียทหารไป ${fmt(n)} นาย`; } } },
+      { t: "ลดภาษีสามปี ประกาศนิรโทษ", h: "ใช้เงิน · ได้ใจชาวเมือง", need: s => s.gold >= 50, ok: { fn: s => { s.gold -= 50; W.cities[s.ctx.cid].order = 65; return "ชาวเมืองเปิดประตูรับขุนนางของคุณกลับ พร้อมขบวนเครื่องเซ่น"; }, fame: 2 } },
+      { t: "ปล่อยไป ทหารยังต้องใช้ที่หน้าศึก", h: "อาจเสียเมือง", ok: { fn: s => { if (R() < 0.5) { const c = W.cities[s.ctx.cid]; c.owner = "none"; c.troops = 300; syncFaction(s); return `${cn(s.ctx.cid)}ตั้งตัวเป็นอิสระ หลุดจากแคว้นของคุณ`; } return "กบฏสงบลงเองเมื่อเข้าหน้าเก็บเกี่ยว"; } } }
+    ] },
+  /* ===================== เจ้าแคว้น · พัฒนากองทัพ ===================== */
+  { id: "a_p_drill", pol: ["army"], repeat: 1.5, weight: 2, req: s => isRuler(s) && s.troops >= 500,
+    badge: s => `${W.playerName} · ซ้อมรบใหญ่`, title: "แม่ทัพขอจัดซ้อมรบทั้งแคว้น",
+    body: s => `ทัพหลวง ${fmt(s.troops)} นาย ขวัญ ${s.morale} แม่ทัพเสนอให้ซ้อมรบใหญ่กลางทุ่ง ทั้งตั้งค่าย ยิงธนู และเคลื่อนทัพกลางคืน`,
+    choices: [
+      { t: "ซ้อมเต็มรูปแบบ (40 ตำลึง)", h: "ขวัญ ++ นำทัพ +", need: s => s.gold >= 40, ok: { fn: s => { s.gold -= 40; s.morale = clamp(s.morale + 12, 5, 100); return "ทหารเคลื่อนพลได้พร้อมเพรียงเหมือนคนคนเดียว"; }, st: { command: 4 } } },
+      { t: "ซ้อมเฉพาะทัพหน้า", h: "ขวัญ +", ok: { fn: s => { s.morale = clamp(s.morale + 5, 5, 100); return "ทัพหน้าฝึกจนชำนาญ"; }, st: { command: 2 } } },
+      { t: "ยกเลิก ช่วงนี้ชาวบ้านต้องเกี่ยวข้าว", h: "ความสงบ +", ok: { fn: s => { citiesOf("player").forEach(c => c.order = clamp(c.order + 3, 0, 100)); return "ทหารที่เป็นชาวนาได้กลับบ้านไปช่วยเกี่ยวข้าว"; } } }
+    ] },
+  { id: "a_p_cavalry", pol: ["army"], repeat: 2, weight: 1.6, req: s => isRuler(s),
+    badge: s => `${W.playerName} · กองทหารม้า`, title: "พ่อค้าม้าจากชายแดนมาขายฝูงม้าศึก",
+    body: "พ่อค้าม้าชาวเผ่าต้อนม้าศึกสามร้อยตัวมาถึงหน้าเมือง ม้าทุกตัวแข็งแรง ฟันสวย ขาเรียว ราคาไม่ถูก แต่กองทหารม้าเปลี่ยนผลแพ้ชนะได้ทั้งศึก",
+    choices: [
+      { t: "ซื้อทั้งฝูง ตั้งกองทหารม้า (80 ตำลึง)", h: "ทหาร + ขวัญ ++ อาจได้ม้าดี", need: s => s.gold >= 80, ok: { fn: s => { s.gold -= 80; s.troops += 300; s.morale = clamp(s.morale + 8, 5, 100); if (R() < 0.35) { const h = RELICS.filter(r => r.type === "horse" && !hasRelic(s, r.id)); if (h.length) { const x = rpick(h); equipRelic(s, x.id); return `กองทหารม้าตั้งขึ้นแล้ว ในฝูงมีม้าตัวหนึ่งโดดเด่นกว่าทุกตัว: ${x.name}`; } } return "กองทหารม้าสามร้อยนายพร้อมออกศึก"; } } },
+      { t: "ซื้อครึ่งเดียว (40 ตำลึง)", h: "ทหาร +", need: s => s.gold >= 40, ok: { fn: s => { s.gold -= 40; s.troops += 150; return "ได้ม้าศึกครึ่งฝูง"; } } },
+      { t: "ไม่ซื้อ", h: "", ok: { txt: "พ่อค้าม้าต้อนฝูงไปขายเมืองข้างเคียง", st: { politics: 1 } } }
+    ] },
+  { id: "a_p_armory", pol: ["army"], repeat: 2, weight: 1.5, req: s => isRuler(s),
+    badge: s => `${W.playerName} · โรงหลอมอาวุธ`, title: "ช่างเหล็กเสนอสร้างโรงหลอมหลวง",
+    body: "ช่างเหล็กฝีมือดีจากเหนือเสนอให้สร้างโรงหลอมอาวุธหลวง ทำหอก ธนู เกราะ ให้ทหารทั้งแคว้นใช้แบบเดียวกัน",
+    choices: [
+      { t: "สร้างโรงหลอมใหญ่ (60 ตำลึง)", h: "ขวัญ ++ อาจได้อาวุธวิเศษ", need: s => s.gold >= 60, ok: { fn: s => { s.gold -= 60; s.morale = clamp(s.morale + 10, 5, 100); if (R() < 0.3) { const w = RELICS.filter(r => r.type === "weapon" && !hasRelic(s, r.id)); if (w.length) { const x = rpick(w); equipRelic(s, x.id); return `เตาหลอมแรกเปิดไฟ ช่างเหล็กตีอาวุธชิ้นเอกถวายคุณ: ${x.name}`; } } return "ทหารทุกคนได้เกราะและหอกชุดใหม่"; } } },
+      { t: "ซ่อมอาวุธเก่าก่อน (15 ตำลึง)", h: "ขวัญ +", need: s => s.gold >= 15, ok: { fn: s => { s.gold -= 15; s.morale = clamp(s.morale + 4, 5, 100); return "อาวุธเก่าถูกลับคมใหม่"; } } },
+      { t: "ยังไม่สร้าง", h: "", ok: { txt: "ช่างเหล็กกลับไปตีเคียวขายชาวนาต่อ", st: { politics: 1 } } }
+    ] },
+  { id: "a_p_army_grumble", pol: ["army"], repeat: 2, weight: 1.4, req: s => isRuler(s) && polOn(s, "army"),
+    badge: s => `${W.playerName} · ราคาของกองทัพ`, title: "ชาวบ้านบ่นเรื่องเกณฑ์ทหาร",
+    body: "หมู่บ้านหลายแห่งเหลือแต่คนแก่กับเด็ก ชายฉกรรจ์ถูกเกณฑ์ไปเป็นทหารหมด นาข้าวรกร้าง ผู้เฒ่ามาคุกเข่าขอให้ปล่อยลูกชายกลับบ้านบ้าง",
+    choices: [
+      { t: "ปล่อยทหารชราและลูกคนเดียวกลับบ้าน", h: "ทหาร − ความสงบ ++", ok: { fn: s => { const n = Math.round(s.troops * 0.08); s.troops -= n; citiesOf("player").forEach(c => c.order = clamp(c.order + 8, 0, 100)); return `ทหาร ${fmt(n)} นายได้กลับบ้าน ชาวบ้านร้องไห้ด้วยความดีใจ`; }, fame: 2 } },
+      { t: "จ่ายเงินชดเชยให้ครอบครัวทหาร (30 ตำลึง)", h: "ความสงบ +", need: s => s.gold >= 30, ok: { fn: s => { s.gold -= 30; citiesOf("player").forEach(c => c.order = clamp(c.order + 4, 0, 100)); return "ครอบครัวทหารได้ข้าวสารและเงินพอผ่านหน้าแล้ง"; } } },
+      { t: "ไม่ปล่อย แผ่นดินยังไม่สงบ", h: "ความสงบ −", ok: { fn: s => { citiesOf("player").forEach(c => c.order = clamp(c.order - 6, 0, 100)); return "ผู้เฒ่ากลับไปมือเปล่า เสียงบ่นดังขึ้นทุกตลาด"; } } }
+    ] },
+  /* ===================== เจ้าแคว้น · พัฒนาเมือง ===================== */
+  { id: "a_p_canal", pol: ["city"], repeat: 3, weight: 1.8, req: s => isRuler(s),
+    badge: s => `${W.playerName} · ชลประทาน`, title: "ขุนนางน้ำเสนอขุดคลองส่งน้ำ",
+    body: "ขุนนางน้ำกางแผนที่ขุดคลองจากแม่น้ำเข้าทุ่งนาแห้ง ถ้าสำเร็จ นาข้าวจะเก็บเกี่ยวได้ปีละสองครั้ง แต่ต้องใช้แรงงานนับหมื่นและเวลาหลายเดือน",
+    choices: [
+      { t: "ขุดคลองใหญ่ (60 ตำลึง)", h: "ประชากร ++ รายได้ระยะยาว", need: s => s.gold >= 60, ok: { fn: s => { s.gold -= 60; citiesOf("player").forEach(c => { c.pop = Math.round(c.pop * 1.05); c.order = clamp(c.order + 4, 0, 100); }); s.flags.canal = true; return "น้ำไหลเข้าทุ่งนา ชาวบ้านตั้งศาลเจ้าบูชาผู้ขุดคลอง"; }, fame: 3, st: { politics: 3 } } },
+      { t: "ขุดเฉพาะเมืองหลวง (25 ตำลึง)", h: "ประชากร +", need: s => s.gold >= 25, ok: { fn: s => { s.gold -= 25; const c = W.cities[s.loc]; if (c && c.owner === "player") c.pop = Math.round(c.pop * 1.06); return "คลองสายเล็กส่งน้ำเข้าเมืองหลวง"; } } },
+      { t: "ยังไม่ขุด", h: "", ok: { txt: "แผนที่ถูกม้วนเก็บเข้ากรุ", st: { strategy: 1 } } }
+    ] },
+  { id: "a_p_market", pol: ["city"], repeat: 2, weight: 1.6, req: s => isRuler(s),
+    badge: s => `${W.playerName} · การค้า`, title: "พ่อค้าขอตั้งตลาดใหญ่ประจำเมือง",
+    body: "สมาคมพ่อค้าขอตั้งตลาดใหญ่กลางเมือง ขายผ้าไหม เกลือ เหล็ก จากทุกแคว้น เสนอแบ่งภาษีตลาดให้หลวงทุกเดือน",
+    choices: [
+      { t: "อนุญาต เก็บภาษีพอประมาณ", h: "เงิน ++ ความสงบ +", ok: { fn: s => { const g = 30 + citiesOf("player").length * 8; s.gold += g; citiesOf("player").forEach(c => c.order = clamp(c.order + 2, 0, 100)); return `ตลาดคึกคักทั้งวันทั้งคืน ภาษีตลาดปีแรก ${g} ตำลึง`; } } },
+      { t: "อนุญาต แต่เก็บภาษีหนัก", h: "เงิน +++ พ่อค้าบ่น", ok: { fn: s => { const g = 50 + citiesOf("player").length * 12; s.gold += g; citiesOf("player").forEach(c => c.order = clamp(c.order - 3, 0, 100)); return `ได้ภาษี ${g} ตำลึง พ่อค้าบางรายย้ายไปค้าเมืองอื่น`; } } },
+      { t: "ไม่อนุญาต พ่อค้ามากไปเมืองจะวุ่นวาย", h: "", ok: { txt: "พ่อค้ากลับไปค้าขายตามตลาดเล็ก ๆ อย่างเดิม", st: { politics: 1 } } }
+    ] },
+  { id: "a_p_academy", pol: ["city"], repeat: 3, weight: 1.4, req: s => isRuler(s),
+    badge: s => `${W.playerName} · สำนักศึกษา`, title: "บัณฑิตขอเปิดสำนักศึกษาหลวง",
+    body: "บัณฑิตผู้มีชื่อเสียงหลายคนอพยพหนีศึกมาอยู่ในแคว้นของคุณ พวกเขาขอเปิดสำนักศึกษา สอนลูกหลานชาวเมืองให้อ่านเขียนและรู้วิธีปกครอง",
+    choices: [
+      { t: "สร้างสำนักศึกษาหลวง (40 ตำลึง)", h: "ชื่อเสียง ++ การปกครอง/กลยุทธ์ +", need: s => s.gold >= 40, ok: { fn: s => { s.gold -= 40; s.legit = clamp((s.legit || 0) + 8, 0, 100); return "เสียงอ่านหนังสือดังจากสำนักทุกเช้า บัณฑิตจากแคว้นอื่นเริ่มเดินทางมา"; }, fame: 6, st: { politics: 3, strategy: 2 } } },
+      { t: "ให้ที่ดินเปล่า ให้บัณฑิตสร้างเอง", h: "ชื่อเสียง +", ok: { txt: "บัณฑิตช่วยกันสร้างโรงเรียนไม้ไผ่เล็ก ๆ", fame: 2, st: { politics: 1 } } }
+    ] },
+  { id: "a_p_weak_look", pol: ["city"], repeat: 2, weight: 1.4, req: s => isRuler(s) && polOn(s, "city") && nbrTargets(s).some(id => W.cities[id].owner !== "none"),
+    setup: s => { const id = rpick(nbrTargets(s).filter(id => W.cities[id].owner !== "none")); return id ? { cid: id, f: W.cities[id].owner } : false; },
+    badge: s => `${W.playerName} · ราคาของแคว้นที่มั่งคั่ง`, title: s => `${fnm(s, s.ctx.f)}ส่งทัพมาลองเชิง`,
+    body: s => `ข่าวว่าแคว้นของคุณร่ำรวยแต่ทหารน้อยแพร่ไปถึง${fnm(s, s.ctx.f)} ทัพหน้าของพวกเขาจากเมือง${cn(s.ctx.cid)}มาตั้งค่ายห่างชายแดนไม่ถึงวันเดินทัพ`,
+    choices: [
+      { t: "ส่งทัพไปตั้งรับที่ชายแดน", h: "วัดนำทัพ", chanceFn: s => clamp(45 + (s.stats.command - 50) * 0.7 + (s.troops / Math.max(1, W.cities[s.ctx.cid].troops) - 1) * 15, 10, 90),
+        ok: { txt: "ทัพข้าศึกเห็นธงของคุณเต็มสันเขาก็ถอยกลับไป", fame: 3 }, fail: { fn: s => { const c = citiesOf("player").sort((a, b) => a.troops - b.troops)[0]; if (c && citiesOf("player").length > 1 && R() < 0.5) { c.owner = s.ctx.f; c.touched = true; syncFaction(s); return `ทัพข้าศึกฝ่าแนวรับเข้ายึด${cn(c.id)}ไปได้`; } s.troops = Math.round(s.troops * 0.85); return "แนวรับแตก แต่ข้าศึกก็ถอยกลับไปพร้อมของปล้น"; } } },
+      { t: "ส่งบรรณาการซื้อความสงบ (50 ตำลึง)", h: "เงิน − ปลอดภัย", need: s => s.gold >= 50, ok: { fn: s => { s.gold -= 50; addRel(s, s.ctx.f, 10); return "ทัพข้าศึกรับของแล้วถอยกลับ ทิ้งความดูแคลนไว้เบื้องหลัง"; } } }
+    ] },
+  /* ===================== รับราชการ · ไต่เต้า ===================== */
+  { id: "a_p_patron", pol: ["rise"], repeat: 2, weight: 2, req: s => s.adult && !!s.lord && s.rank < 6,
+    badge: s => `ราชสำนัก · ${fnm(s, s.lord)}`, title: "ผู้ใหญ่ในราชสำนักเรียกพบ",
+    body: "ขุนนางอาวุโสคนหนึ่งเรียกคุณไปดื่มชาที่จวน ถามเรื่องงานในมือ เรื่องครอบครัว และเรื่องที่คุณคิดเกี่ยวกับขุนนางคนอื่นในราชสำนัก",
+    choices: [
+      { t: "ตอบตรง ๆ ทุกเรื่อง", h: "วัดบารมี · ได้ผู้อุปถัมภ์", chanceFn: s => clamp(40 + (s.stats.charisma - 50) * 0.8 + s.fame / 4, 10, 90),
+        ok: { fn: s => { s.network = (s.network || 0) + 2; s.merit = (s.merit || 0) + 3; return "ขุนนางอาวุโสยิ้ม บอกว่าจะจำชื่อคุณไว้ อีกไม่กี่วันคุณได้รับงานสำคัญ"; } }, fail: { txt: "คุณพูดถึงขุนนางคนหนึ่งผิดจังหวะ คนนั้นเป็นหลานของเจ้าบ้าน", st: { charisma: 1 } } },
+      { t: "ฟังมากกว่าพูด ถ่อมตัว", h: "ปลอดภัย · เครือข่าย +", ok: { fn: s => { s.network = (s.network || 0) + 1; return "เจ้าบ้านพอใจที่คุณรู้จักที่ต่ำที่สูง"; }, st: { politics: 2 } } }
+    ] },
+  { id: "a_p_banquet", pol: ["rise"], repeat: 2, weight: 1.8, req: s => s.adult && !!s.lord,
+    badge: s => `ราชสำนัก · ${fnm(s, s.lord)}`, title: "งานเลี้ยงวันเกิดเสนาบดี",
+    body: "เสนาบดีจัดงานเลี้ยงวันเกิดเชิญขุนนางทั้งราชสำนัก ทุกคนต่างถือของขวัญมาประชันกัน คนที่ของขวัญถูกใจมักได้งานดี ๆ ในปีนั้น",
+    choices: [
+      { t: "ถวายของขวัญล้ำค่า (50 ตำลึง)", h: "ผลงาน ++ เครือข่าย +", need: s => s.gold >= 50, ok: { fn: s => { s.gold -= 50; s.merit = (s.merit || 0) + 4; s.network = (s.network || 0) + 1; return "เสนาบดีเปิดของขวัญของคุณต่อหน้าทุกคน แล้วยกจอกให้คุณเป็นคนแรก"; } } },
+      { t: "แต่งกลอนอวยพรแทนของขวัญ", h: "วัดการเมือง", chanceFn: s => clamp(35 + (s.stats.politics - 50) * 0.8, 10, 85),
+        ok: { fn: s => { s.merit = (s.merit || 0) + 3; return "กลอนของคุณถูกจารึกบนฉากกั้นห้องของเสนาบดี"; }, fame: 3 }, fail: { txt: "กลอนของคุณถูกหัวเราะเยาะว่าเชย", st: { politics: 1 } } },
+      { t: "ไม่ไป อ้างว่าป่วย", h: "ปลอดภัย · เสียโอกาส", ok: { txt: "คุณอยู่บ้านอ่านตำรา ไม่มีใครถามถึงคุณในงาน", st: { strategy: 1 } } }
+    ] },
+  { id: "a_p_rise_test", pol: ["rise"], repeat: 2, weight: 1.6, req: s => s.adult && !!s.lord && s.rank < 6 && (s.merit || 0) >= 3,
+    badge: s => `ราชสำนัก · ${fnm(s, s.lord)}`, title: "เจ้านายทดสอบต่อหน้าขุนนาง",
+    body: s => `${factionLeader(s.lord, s.year)}ได้ยินชื่อคุณบ่อยขึ้น จึงเรียกมาถามแผนจัดการปัญหาชายแดนต่อหน้าที่ประชุม ถ้าตอบดี ตำแหน่งที่ว่างอยู่อาจเป็นของคุณ`,
+    choices: [
+      { t: "เสนอแผนการทหาร", h: "วัดกลยุทธ์ · เลื่อนยศ", chanceFn: s => clamp(30 + (s.stats.strategy - 50) * 0.9 + (s.merit || 0) * 2, 8, 88), ok: { rank: 1, txt: "เจ้านายตบโต๊ะชอบใจ แต่งตั้งคุณขึ้นตำแหน่งใหม่ทันที", fn: s => { s.merit = 0; } }, fail: { txt: "แผนของคุณมีช่องโหว่ ขุนนางคู่แข่งชี้ให้ทุกคนเห็น", st: { strategy: 1 } } },
+      { t: "เสนอแผนการปกครอง", h: "วัดการเมือง · เลื่อนยศ", chanceFn: s => clamp(30 + (s.stats.politics - 50) * 0.9 + (s.merit || 0) * 2, 8, 88), ok: { rank: 1, txt: "เจ้านายสั่งให้ทำตามแผนของคุณ และให้คุณเป็นคนคุมงานเอง", fn: s => { s.merit = 0; } }, fail: { txt: "เจ้านายพยักหน้าเฉย ๆ แล้วถามคนอื่นต่อ", st: { politics: 1 } } }
+    ] },
+  { id: "a_p_rise_rival", pol: ["rise"], repeat: 2, weight: 1.5, req: s => s.adult && !!s.lord && polOn(s, "rise"),
+    badge: s => `ราชสำนัก · ราคาของการไต่เต้า`, title: "ขุนนางคู่แข่งยื่นฎีกาโจมตีคุณ",
+    body: "คุณขึ้นเร็วเกินไปจนมีคนไม่พอใจ ขุนนางคนหนึ่งยื่นฎีกาว่าคุณรับสินบนจากพ่อค้า แม้ไม่มีหลักฐาน แต่ข่าวลือก็แพร่ไปทั่ว",
+    choices: [
+      { t: "ขอให้ตรวจสอบบัญชีอย่างเปิดเผย", h: "วัดการเมือง", chanceFn: s => clamp(45 + (s.stats.politics - 50) * 0.8 + (s.network || 0) * 2, 10, 90), ok: { txt: "บัญชีของคุณสะอาด คนยื่นฎีกาถูกลงโทษฐานใส่ร้าย", fame: 4 }, fail: { fn: s => { s.merit = Math.max(0, (s.merit || 0) - 4); return "บัญชีมีจุดผิดเล็กน้อย ถึงไม่ใช่สินบน ผลงานที่สะสมไว้ก็ถูกหักไปมาก"; } } },
+      { t: "ใช้เส้นสายให้ฎีกาเงียบไป (40 ตำลึง)", h: "เงิน − ปลอดภัย", need: s => s.gold >= 40, ok: { fn: s => { s.gold -= 40; return "ฎีกาหายไปจากโต๊ะเสนาบดีอย่างไร้ร่องรอย"; } } },
+      { t: "โต้กลับด้วยเรื่องเสียของเขาเอง", h: "วัดกลยุทธ์ · เสี่ยงบานปลาย", chanceFn: s => clamp(40 + (s.stats.strategy - 50) * 0.8, 10, 85), ok: { txt: "เรื่องฉาวของคู่แข่งถูกเปิดโปง เขาถูกย้ายไปชายแดน", st: { strategy: 2 } }, fail: { txt: "ทั้งสองฝ่ายเปิดศึกกันในราชสำนัก เจ้านายเริ่มรำคาญคุณ", fame: -3 } }
+    ] },
+  /* ===================== รับราชการ · อาสาออกศึก ===================== */
+  { id: "a_p_vanguard", pol: ["war"], repeat: 1.5, weight: 2, req: s => s.adult && !!s.lord,
+    badge: s => `กองทัพ · ${fnm(s, s.lord)}`, title: "แม่ทัพใหญ่หาคนนำทัพหน้า",
+    body: "ศึกครั้งใหม่กำลังจะเริ่ม แม่ทัพใหญ่ต้องการคนนำทัพหน้าบุกค่ายข้าศึกตอนรุ่งสาง ทัพหน้าตายมากที่สุด แต่ก็ได้ความชอบมากที่สุด",
+    choices: [
+      { t: "อาสานำทัพหน้า", h: "วัดวรยุทธ์+นำทัพ · ความชอบสูง · เสี่ยงบาดเจ็บ", chanceFn: s => clamp(30 + (s.stats.martial + s.stats.command - 100) * 0.5 + s.morale / 5, 8, 90),
+        ok: { fn: s => { s.merit = (s.merit || 0) + 5; if (s.merit >= 4 + s.rank * 2 && s.rank < 6) { s.merit = 0; promoteRank(s, 1); return `ทัพหน้าของคุณเจาะค่ายข้าศึกแตก ได้เลื่อนยศเป็น “${rankLabel(s)}”`; } return "ทัพหน้าของคุณเจาะค่ายข้าศึกแตก ชื่อคุณขึ้นป้ายความชอบอันดับแรก"; }, fame: 5, st: { martial: 2 } },
+        fail: { txt: "ลูกธนูเจาะไหล่คุณกลางสนามรบ ทหารคนสนิทแบกคุณกลับค่าย", st: { health: -14 }, deadly: 0.06, heroicDeath: "สิ้นใจขณะนำทัพหน้าบุกค่ายข้าศึก" } },
+      { t: "ขอคุมทัพหนุน", h: "ปลอดภัยกว่า · ความชอบน้อย", ok: { fn: s => { s.merit = (s.merit || 0) + 2; return "ทัพหนุนของคุณเข้าช่วยได้ทันเวลา"; }, st: { command: 1 } } }
+    ] },
+  { id: "a_p_war_duel", pol: ["war"], repeat: 2, weight: 1.6, req: s => s.adult && !!s.lord && s.stats.martial >= 35,
+    badge: s => `สนามรบ · ${fnm(s, s.lord)}`, title: "ขุนพลข้าศึกออกมาท้าดวลหน้าค่าย",
+    body: "ขุนพลข้าศึกร่างใหญ่ขี่ม้าออกมาหน้าค่าย ตะโกนด่าว่าทัพของคุณไม่มีชายชาตรี ทหารทั้งค่ายหันมามองหน้าคุณ",
+    choices: [
+      { t: "ออกไปรับคำท้า", h: "วัดวรยุทธ์ · ชื่อเสียงสูง · เสี่ยงตาย", chanceFn: s => clamp(25 + (s.stats.martial - 50) * 1.1, 6, 92),
+        ok: { fn: s => { s.duelsWon = (s.duelsWon || 0) + 1; s.merit = (s.merit || 0) + 3; s.morale = clamp(s.morale + 8, 5, 100); return "ยี่สิบเพลงผ่านไป คุณฟันขุนพลข้าศึกตกม้า ทหารทั้งค่ายโห่ร้องชื่อคุณ"; }, fame: 7, st: { martial: 2 }, deed: "ฟันขุนพลข้าศึกตกม้าหน้าค่าย" },
+        fail: { txt: "อีกฝ่ายแข็งแรงกว่าที่คิด คุณถอยกลับค่ายพร้อมแผลยาวที่แขน", st: { health: -16 }, deadly: 0.08, heroicDeath: "พ่ายในการดวลหน้าค่ายข้าศึก" } },
+      { t: "ให้พลธนูยิงไล่", h: "ปลอดภัย · ไม่สง่า", ok: { txt: "ขุนพลข้าศึกถอยกลับพร้อมเสียงหัวเราะเยาะ", fame: -1 } }
+    ] },
+  { id: "a_p_war_loot", pol: ["war"], repeat: 2, weight: 1.5, req: s => s.adult && !!s.lord,
+    badge: s => `หลังศึก · ${fnm(s, s.lord)}`, title: "แบ่งของยึดหลังศึก",
+    body: "ศึกจบลงด้วยชัยชนะ คลังของข้าศึกเต็มไปด้วยเงินทอง ผ้าไหม และอาวุธ แม่ทัพใหญ่ให้นายทหารเลือกส่วนแบ่งตามความชอบ",
+    choices: [
+      { t: "ขอส่วนแบ่งเป็นอาวุธ", h: "อาจได้อาวุธดี", ok: { fn: s => { const w = RELICS.filter(r => r.type === "weapon" && !hasRelic(s, r.id)); if (w.length && R() < 0.4) { const x = rpick(w); equipRelic(s, x.id); return `ในกองอาวุธยึด คุณพบ${x.name}`; } s.gold += 20; return "ไม่มีอาวุธถูกใจ คุณรับเงินแทน 20 ตำลึง"; } } },
+      { t: "ขอเป็นเงิน", h: "เงิน +", ok: { fn: s => { const g = 30 + s.rank * 8; s.gold += g; return `ได้ส่วนแบ่ง ${g} ตำลึง`; } } },
+      { t: "ยกส่วนของตัวเองให้ทหารใต้บังคับ", h: "ขวัญ ++ บารมี", ok: { fn: s => { s.morale = clamp(s.morale + 10, 5, 100); return "ทหารของคุณจำน้ำใจนี้ได้ไปตลอดชีวิต"; }, fame: 3, st: { charisma: 2 } } }
+    ] },
+  /* ===================== รับราชการ · ซ่องสุมกำลัง ===================== */
+  { id: "a_p_plot_officer", pol: ["plot"], repeat: 1.5, weight: 2, req: s => s.adult && !!s.lord && polOn(s, "plot"),
+    badge: "ลับเฉพาะ · ซ่องสุมกำลัง", title: "นายทหารที่ไม่พอใจเจ้านาย",
+    body: s => `นายทหารคนหนึ่งเพิ่งถูกเจ้านายลงโทษอย่างไม่เป็นธรรม เขามาดื่มเหล้ากับคุณจนดึก แล้วพูดเบา ๆ ว่าถ้าวันหนึ่งคุณมีงานใหญ่ เขาพร้อมจะตาม (ความพร้อมตอนนี้ ${s.plot || 0}/100)`,
+    choices: [
+      { t: "ผูกใจเขาไว้ ให้เงินช่วยครอบครัว (30 ตำลึง)", h: "ความพร้อม ++ ทหารลับ +", need: s => s.gold >= 30, ok: { fn: s => { s.gold -= 30; s.plot = Math.min(100, (s.plot || 0) + 12); s.secret = (s.secret || 0) + 500; return "นายทหารคุกเข่าสาบานต่อหน้าคุณ ลูกน้องของเขาอีกห้าร้อยคนเป็นคนของคุณแล้ว"; } } },
+      { t: "รับฟังเฉย ๆ ไม่ผูกมัด", h: "ความพร้อม +", ok: { fn: s => { s.plot = Math.min(100, (s.plot || 0) + 4); return "คุณรินเหล้าให้เขา ไม่พูดอะไร แต่เขาเข้าใจ"; } } },
+      { t: "ตักเตือนให้ภักดีต่อนาย", h: "ล้างมลทิน ความพร้อม −", ok: { fn: s => { s.plot = Math.max(0, (s.plot || 0) - 10); return "นายทหารก้มหน้า แล้วลุกจากไปเงียบ ๆ"; }, st: { charisma: 1 } } }
+    ] },
+  { id: "a_p_plot_hoard", pol: ["plot"], repeat: 1.5, weight: 1.8, req: s => s.adult && !!s.lord && polOn(s, "plot"),
+    badge: "ลับเฉพาะ · ซ่องสุมกำลัง", title: "ซ่อนเสบียงและอาวุธในโกดังลับ",
+    body: s => `คุณมีโอกาสเบิกเสบียงหลวงเกินจริงแล้วแอบเก็บไว้ในโกดังนอกเมือง ถ้าวันหนึ่งต้องแยกตัว เสบียงก้อนนี้จะเลี้ยงทหารได้หลายเดือน (ความพร้อม ${s.plot || 0}/100)`,
+    choices: [
+      { t: "เบิกเกินและซ่อนไว้", h: "วัดกลยุทธ์ · ความพร้อม ++ · เสี่ยงถูกจับได้", chanceFn: s => clamp(50 + (s.stats.strategy - 50) * 0.8, 15, 92),
+        ok: { fn: s => { s.plot = Math.min(100, (s.plot || 0) + 14); s.food = (s.food || 0) + 6; return "เกวียนเสบียงยี่สิบเล่มหายเข้าป่าไปในคืนเดียว"; } },
+        fail: { fn: s => { s.suspect = (s.suspect || 0) + 2; s.plot = Math.max(0, (s.plot || 0) - 5); return "นายคลังเห็นตัวเลขไม่ตรง ส่งรายงานขึ้นไปถึงเจ้านาย"; } } },
+      { t: "ใช้เงินตัวเองซื้อ (40 ตำลึง)", h: "ความพร้อม + ปลอดภัย", need: s => s.gold >= 40, ok: { fn: s => { s.gold -= 40; s.plot = Math.min(100, (s.plot || 0) + 8); return "คุณซื้อข้าวจากพ่อค้าหลายเจ้าไม่ให้ใครสงสัย"; } } }
+    ] },
+  { id: "a_p_plot_caught", pol: ["plot"], repeat: 2, weight: 1.6, req: s => s.adult && !!s.lord && (s.plot || 0) >= 20,
+    prio: s => polOn(s, "plot") ? 0.05 + (s.suspect || 0) * 0.04 : 0,
+    badge: s => `ราชสำนัก · ${fnm(s, s.lord)}`, title: "เจ้านายเรียกพบกลางดึก",
+    body: s => `${factionLeader(s.lord, s.year)}นั่งรออยู่ในห้องที่มีแต่แสงเทียน บนโต๊ะมีจดหมายฉบับหนึ่งที่มีชื่อคุณ เขาถามเบา ๆ ว่าคุณมีอะไรจะบอกไหม`,
+    choices: [
+      { t: "แก้ตัวอย่างใจเย็น", h: "วัดการเมือง+บารมี", chanceFn: s => clamp(55 + (s.stats.politics + s.stats.charisma - 100) * 0.4 - (s.suspect || 0) * 8 - (s.plot || 0) / 5, 8, 90),
+        ok: { fn: s => { s.suspect = 0; return "เจ้านายเผาจดหมายต่อหน้าคุณ บอกว่าเชื่อใจ แต่สายตาของเขาไม่ได้บอกแบบนั้น"; } },
+        fail: { fn: s => { s.plot = Math.max(0, (s.plot || 0) - 30); s.secret = Math.round((s.secret || 0) / 2); if (s.rank > 1 && R() < 0.7) { s.rank -= 1; return `คุณถูกลดยศเป็น “${rankLabel(s)}” และถูกจับตาทุกฝีก้าว`; } if (R() < 0.25) { s.alive = false; s.deathCause = `ถูกเจ้านายสั่งประหารด้วยข้อหาซ่องสุมกำลังคิดกบฏ ในวัย ${s.age} ปี (ค.ศ. ${s.year})`; return "องครักษ์ลากคุณออกไปตอนรุ่งสาง"; } return "คุณถูกยึดทรัพย์บางส่วนและถูกจับตาทุกฝีก้าว"; } } },
+      { t: "สารภาพบางส่วน โยนความผิดให้ลูกน้อง", h: "รอดแน่ · เสียคน", ok: { fn: s => { s.plot = Math.max(0, (s.plot || 0) - 20); s.secret = Math.round((s.secret || 0) * 0.6); s.suspect = 0; return "นายทหารคนหนึ่งถูกประหารแทนคุณ ลูกน้องที่เหลือเริ่มมองคุณต่างไป"; }, st: { charisma: -3 } } },
+      { t: "ชิงลงมือแยกตัวคืนนี้เลย", h: "ต้องมีทหารลับ 2,000 ขึ้นไป · เดิมพันชีวิต", need: s => (s.secret || 0) + s.troops >= 2000 && !!plotCity(s), amb: true, chanceFn: s => clamp(20 + (s.plot || 0) / 2 + (s.stats.command - 50) * 0.5, 8, 80),
+        ok: { fn: s => plotRise(s), deed: "แยกตัวตั้งแคว้นกลางดึก" },
+        fail: { txt: "องครักษ์ล้อมคุณไว้ก่อนจะถึงประตูเมือง", st: { health: -20 }, deadly: 0.35, heroicDeath: "สิ้นชีพขณะพยายามแยกตัวตั้งแคว้น" } }
+    ] },
+  { id: "a_p_plot_rise", pol: ["plot"], repeat: 2, noCap: true, weight: 2,
+    req: s => s.adult && !!s.lord && (s.plot || 0) >= 60 && (s.secret || 0) + s.troops >= 1500 && !!plotCity(s),
+    prio: s => polOn(s, "plot") ? 0.35 : 0.05,
+    badge: "ลับเฉพาะ · ถึงเวลา", title: "ทุกอย่างพร้อมแล้ว",
+    body: s => `ทหารลับ ${fmt(s.secret || 0)} นาย นายทหารที่สาบานตน และโกดังเสบียงลับพร้อมหมด เมือง${cn(plotCity(s))}ที่คุณคุมอยู่จะเป็นฐานแรก คืนนี้ฟ้ามืดไม่มีจันทร์ ถ้าลงมือ จะไม่มีทางย้อนกลับ`,
+    choices: [
+      { t: "ลงมือ ประกาศตั้งแคว้นของตัวเอง", h: "วัดนำทัพ · ได้เมืองที่คุมอยู่ · กลายเป็นศัตรูของนายเก่า", amb: true, chanceFn: s => clamp(35 + (s.plot || 0) / 2.5 + (s.stats.command - 50) * 0.5, 15, 90),
+        ok: { fn: s => plotRise(s), deed: "แยกตัวตั้งแคว้นของตัวเอง" },
+        fail: { fn: s => { s.plot = 20; s.secret = Math.round((s.secret || 0) * 0.3); s.troops = Math.round(s.troops * 0.5); s.lord = null; s.path = "free"; syncFaction(s); return "แผนรั่วก่อนรุ่งสาง คุณพาทหารที่เหลือหนีออกจากเมือง กลายเป็นคนไร้สังกัดที่มีค่าหัว"; }, st: { health: -10 } } },
+      { t: "ยังไม่ใช่เวลา รอต่ออีกปี", h: "ความพร้อมคงอยู่", ok: { txt: "คุณสั่งให้ทุกคนรอสัญญาณ ความลับยังเป็นความลับ", st: { strategy: 1 } } },
+      { t: "ล้มเลิกแผนทั้งหมด", h: "ปลอดภัย · ทหารลับแยกย้าย", ok: { fn: s => { s.plot = 0; s.secret = 0; s.policy = "bal"; return "คุณเผาบัญชีรายชื่อทั้งหมดทิ้ง และกลับไปเป็นขุนนางผู้ภักดี"; } } }
+    ] },
+  /* ===================== ไร้สังกัด · แสวงหาวิชา ===================== */
+  { id: "a_p_study_master", pol: ["study"], repeat: 2, weight: 2, req: s => s.adult && !s.lord && !isRuler(s),
+    badge: "ไร้สังกัด · แสวงหาวิชา", title: "ผู้เฒ่าในหุบเขาไม่ยอมรับศิษย์",
+    body: "ข่าวลือว่าผู้เฒ่าคนหนึ่งในหุบเขาเคยเป็นอาจารย์ของขุนพลดังหลายคน คุณเดินขึ้นเขาไปสามวัน แต่เขาไม่ยอมเปิดประตู",
+    choices: [
+      { t: "คุกเข่ารออยู่หน้าประตูจนกว่าจะเปิด", h: "วัดสุขภาพ · ได้วิชาสูง", chanceFn: s => clamp(30 + s.stats.health / 2, 15, 85),
+        ok: { txt: "วันที่เจ็ดประตูเปิด ผู้เฒ่าสอนคุณทั้งวิชาดาบและตำราพิชัยสงครามอยู่หนึ่งฤดู", st: { martial: 5, strategy: 5, command: 3 } }, fail: { txt: "คุณล้มป่วยหน้าประตู ผู้เฒ่ายอมให้ยาแต่ไม่ยอมสอน", st: { health: -8, strategy: 2 } } },
+      { t: "แก้ปริศนาที่เขาทิ้งไว้หน้าประตู", h: "วัดกลยุทธ์", chanceFn: s => clamp(30 + (s.stats.strategy - 50) * 0.9, 10, 88),
+        ok: { txt: "ผู้เฒ่าหัวเราะแล้วเปิดประตู บอกว่าคนที่ใช้หัวมากกว่าเข่าคือคนที่เขารอ", st: { strategy: 6, politics: 3 } }, fail: { txt: "คุณแก้ปริศนาไม่ออก แต่ได้ความรู้จากการคิด", st: { strategy: 2 } } }
+    ] },
+  { id: "a_p_study_library", pol: ["study"], repeat: 2, weight: 1.6, req: s => s.adult && !s.lord && !isRuler(s),
+    badge: "ไร้สังกัด · แสวงหาวิชา", title: "หอตำราของตระกูลที่ล่มสลาย",
+    body: "คฤหาสน์ของตระกูลบัณฑิตเก่าถูกทิ้งร้างหลังสงคราม หอตำราข้างในยังมีม้วนไม้ไผ่กองเต็มชั้น บางม้วนเป็นตำราที่หาไม่ได้แล้วในแผ่นดิน",
+    choices: [
+      { t: "อยู่อ่านตำราทั้งฤดูหนาว", h: "กลยุทธ์ การปกครอง ++ · อาจพบตำราวิเศษ", ok: { fn: s => { if (R() < 0.3) { const t = RELICS.filter(r => r.type === "tome" && !hasRelic(s, r.id)); if (t.length) { const x = rpick(t); equipRelic(s, x.id); return `ใต้กองม้วนไม้ไผ่ คุณพบ${x.name}`; } } return "คุณอ่านจนจำได้ขึ้นใจหลายร้อยม้วน"; }, st: { strategy: 4, politics: 4 } } },
+      { t: "ขนตำราไปขายในเมือง", h: "เงิน +", ok: { fn: s => { s.gold += 40; return "พ่อค้าตำรารับซื้อไปหมดในราคาดี"; }, fame: -1 } }
+    ] },
+  { id: "a_p_study_spar", pol: ["study"], repeat: 2, weight: 1.6, req: s => s.adult && !s.lord && !isRuler(s),
+    badge: "ไร้สังกัด · แสวงหาวิชา", title: "สำนักดาบท้าประลอง",
+    body: "สำนักดาบชื่อดังประจำเมืองรับคำท้าจากคนทั่วแผ่นดิน ใครชนะศิษย์เอกสามคนติดกัน จะได้เรียนวิชาลับของสำนัก",
+    choices: [
+      { t: "ขึ้นเวทีท้าประลอง", h: "วัดวรยุทธ์", chanceFn: s => clamp(30 + (s.stats.martial - 50) * 1.0, 8, 90), ok: { txt: "คุณชนะศิษย์เอกทั้งสาม เจ้าสำนักถ่ายทอดวิชาลับให้หนึ่งกระบวนท่า", st: { martial: 6 }, fame: 4 }, fail: { txt: "คุณแพ้ตั้งแต่คนที่สอง แต่ได้เห็นจุดอ่อนของตัวเอง", st: { martial: 2, health: -5 } } },
+      { t: "ขอเข้าเป็นศิษย์ฝึกเป็นปี (20 ตำลึง)", h: "วรยุทธ์ + แน่นอน", need: s => s.gold >= 20, ok: { fn: s => { s.gold -= 20; return "หนึ่งปีกับการฝึกตั้งแต่ไก่โห่ ร่างกายคุณแข็งแรงขึ้นมาก"; }, st: { martial: 4, health: 3 } } }
+    ] },
+  { id: "a_p_study_poor", pol: ["study"], repeat: 2, weight: 1.4, req: s => s.adult && !s.lord && polOn(s, "study"),
+    badge: "ไร้สังกัด · ราคาของการแสวงหาวิชา", title: "เงินหมดกลางทาง",
+    body: s => `หลายปีที่ตระเวนหาอาจารย์ทำให้ถุงเงินเหลือ ${s.gold} ตำลึง เจ้าของโรงเตี๊ยมเริ่มถามถึงค่าห้อง`,
+    choices: [
+      { t: "รับจ้างคุ้มกันคาราวานสักเที่ยว", h: "เงิน + เสี่ยงเจ็บ", ok: { fn: s => { s.gold += 25; if (R() < 0.3) { addStats(s, { health: -8 }); return "ได้เงิน 25 ตำลึง แต่โดนโจรฟันมาหนึ่งแผล"; } return "ได้เงิน 25 ตำลึง เดินทางปลอดภัย"; } } },
+      { t: "สอนหนังสือเด็กในหมู่บ้าน", h: "เงินเล็กน้อย การปกครอง +", ok: { fn: s => { s.gold += 10; return "เด็ก ๆ ในหมู่บ้านเรียกคุณว่าอาจารย์"; }, st: { politics: 2 } } }
+    ] },
+  /* ===================== ไร้สังกัด · ค้าขาย ===================== */
+  { id: "a_p_trade_route", pol: ["trade"], repeat: 2, weight: 2, req: s => s.adult && !s.lord && !isRuler(s),
+    badge: "ไร้สังกัด · การค้า", title: "เส้นทางเกลือข้ามเขา",
+    body: "เกลือในเมืองชายเขาแพงกว่าเมืองริมทะเลห้าเท่า ใครพาขบวนลาข้ามเขาไปได้ปลอดภัย จะได้กำไรมหาศาล แต่ทางเขามีโจรและหิมะ",
+    choices: [
+      { t: "ลงทุนเต็มที่ (40 ตำลึง)", h: "วัดการเมือง · กำไรสูง", need: s => s.gold >= 40, chanceFn: s => clamp(45 + (s.stats.politics - 50) * 0.6 + (s.troops > 0 ? 10 : 0), 15, 90),
+        ok: { fn: s => { s.gold += 70; return "ขบวนเกลือถึงเมืองชายเขาครบทุกตัว คุณได้กำไร 70 ตำลึง"; } }, fail: { fn: s => { s.gold -= 40; return "หิมะถล่มกลางทาง ขบวนลาหายไปครึ่งหนึ่ง ทุนหายหมด"; } } },
+      { t: "ลงทุนครึ่งเดียว (20 ตำลึง)", h: "กำไรปานกลาง", need: s => s.gold >= 20, ok: { fn: s => { s.gold += 15; return "ได้กำไร 15 ตำลึง"; } } },
+      { t: "ไม่เสี่ยง", h: "", ok: { txt: "คุณมองขบวนลาของคนอื่นเดินผ่านไป", st: { strategy: 1 } } }
+    ] },
+  { id: "a_p_trade_horse", pol: ["trade"], repeat: 2, weight: 1.5, req: s => s.adult && !s.lord && !isRuler(s),
+    badge: "ไร้สังกัด · การค้า", title: "ตลาดม้าชายแดน",
+    body: "ตลาดม้าชายแดนเปิดปีละครั้ง ชนเผ่าต้อนม้าลงมาแลกเกลือและผ้าไหม ม้าดีบางตัวมีค่าเท่าบ้านหนึ่งหลัง",
+    choices: [
+      { t: "ซื้อม้าตัวที่ดีที่สุดในตลาด (60 ตำลึง)", h: "ได้ม้าดี", need: s => s.gold >= 60, ok: { fn: s => { s.gold -= 60; const h = RELICS.filter(r => r.type === "horse" && !hasRelic(s, r.id)); if (h.length) { const x = rpick(h); equipRelic(s, x.id); return `คุณได้${x.name}มาครอง`; } s.gold += 60; return "ไม่มีม้าตัวไหนดีกว่าที่คุณมีอยู่แล้ว"; } } },
+      { t: "ซื้อม้าธรรมดาไปขายต่อในเมือง", h: "เงิน +", ok: { fn: s => { s.gold += 30; return "ม้าสิบตัวขายในเมืองได้กำไร 30 ตำลึง"; } } }
+    ] },
+  { id: "a_p_trade_partner", pol: ["trade"], repeat: 2, weight: 1.5, req: s => s.adult && !s.lord && !isRuler(s) && s.gold >= 50,
+    badge: "ไร้สังกัด · การค้า", title: "พ่อค้าใหญ่ชวนร่วมทุน",
+    body: "พ่อค้าผ้าไหมคนหนึ่งได้สัมปทานส่งผ้าเข้าราชสำนัก เขาขาดทุนอีกครึ่งหนึ่ง ชวนคุณร่วมทุนแบ่งกำไรกันคนละครึ่ง",
+    choices: [
+      { t: "ร่วมทุน (50 ตำลึง)", h: "วัดบารมี (ดูคนออก) · กำไรสูง", chanceFn: s => clamp(45 + (s.stats.charisma - 50) * 0.6 + (s.stats.politics - 50) * 0.3, 15, 88),
+        ok: { fn: s => { s.gold += 60; return "ผ้าไหมขายหมดในราชสำนัก คุณได้กำไร 60 ตำลึง พร้อมเพื่อนพ่อค้าที่ไว้ใจได้"; } }, fail: { fn: s => { s.gold -= 50; return "พ่อค้าคนนั้นหายไปพร้อมเงินของคุณ"; } } },
+      { t: "ปฏิเสธ", h: "", ok: { txt: "คุณเก็บเงินไว้กับตัว", st: { politics: 1 } } }
+    ] },
+  { id: "a_p_trade_robbed", pol: ["trade"], repeat: 2, weight: 1.4, req: s => s.adult && !s.lord && polOn(s, "trade") && s.gold >= 30,
+    badge: "ไร้สังกัด · ราคาของการค้า", title: "โจรดักปล้นขบวนสินค้า",
+    body: "ขบวนสินค้าของคุณถูกโจรภูเขาดักกลางหุบเขา หัวหน้าโจรตะโกนว่าทิ้งของไว้แล้วจะไว้ชีวิต",
+    choices: [
+      { t: "สู้", h: "วัดวรยุทธ์", chanceFn: s => clamp(35 + (s.stats.martial - 50) * 0.8 + (s.troops > 100 ? 15 : 0), 8, 90), ok: { txt: "โจรแตกหนีขึ้นเขา คุณยึดอาวุธของพวกมันมาได้ด้วย", fame: 3, st: { martial: 2 } }, fail: { fn: s => { s.gold = Math.round(s.gold * 0.6); addStats(s, { health: -10 }); return "ขบวนถูกปล้นเกือบหมด คุณได้แผลมาด้วย"; } } },
+      { t: "ทิ้งสินค้าครึ่งหนึ่งแล้วหนี", h: "เสียเงิน ปลอดภัย", ok: { fn: s => { s.gold = Math.round(s.gold * 0.8); return "คุณรอดมาได้พร้อมของครึ่งหนึ่ง"; } } }
+    ] },
+  /* ===================== ไร้สังกัด · รวมพรรคพวก ===================== */
+  { id: "a_p_band_oath", pol: ["band"], repeat: 2, weight: 2, req: s => s.adult && !s.lord && !isRuler(s),
+    badge: "ไร้สังกัด · รวมพรรคพวก", title: "ผู้กล้าขอร่วมสาบาน",
+    body: "ชายฉกรรจ์สามคนที่ได้ยินชื่อคุณเดินทางมาไกล หนึ่งคนเป็นอดีตนายทหาร หนึ่งคนเป็นพรานป่า อีกคนเป็นคนฆ่าหมู พวกเขาขอร่วมสาบานเป็นพี่น้อง",
+    choices: [
+      { t: "ฆ่าวัวขาวม้าดำ ร่วมสาบานในสวนท้อ", h: "ทหาร + ชื่อเสียง + บารมี", ok: { fn: s => { s.troops += 300 + s.stats.charisma * 3; return "สามคนนั้นพาพรรคพวกอีกหลายร้อยคนมาร่วมกองของคุณ"; }, fame: 4, st: { charisma: 3 } } },
+      { t: "รับไว้เป็นลูกน้อง ไม่ต้องสาบาน", h: "ทหาร +", ok: { fn: s => { s.troops += 150; return "ทั้งสามเข้ากองของคุณ"; } } }
+    ] },
+  { id: "a_p_band_village", pol: ["band"], repeat: 2, weight: 1.8, req: s => s.adult && !s.lord && !isRuler(s) && s.troops >= 100,
+    badge: "ไร้สังกัด · รวมพรรคพวก", title: "หมู่บ้านขอให้คุ้มครอง",
+    body: s => `ผู้ใหญ่บ้านจากหมู่บ้านใกล้${cn(s.loc)}มาคุกเข่าขอให้กองของคุณช่วยคุ้มครองจากโจรที่ปล้นทุกเดือน จะส่งข้าวและเงินให้ทุกฤดูเก็บเกี่ยว`,
+    choices: [
+      { t: "ไปปราบโจรให้", h: "วัดนำทัพ · ชื่อเสียงและเสบียง", chanceFn: s => clamp(40 + (s.stats.command - 50) * 0.7 + Math.log10(s.troops + 1) * 6, 10, 92),
+        ok: { fn: s => { s.food = (s.food || 0) + 6; s.gold += 20; return "ซ่องโจรถูกเผาราบ ชาวบ้านจัดงานเลี้ยงสามวันสามคืน"; }, fame: 5 }, fail: { fn: s => { s.troops = Math.round(s.troops * 0.85); return "โจรรู้ตัวก่อน ซุ่มตีกองของคุณกลางทาง"; } } },
+      { t: "รับค่าคุ้มครองแต่ไม่ไปรบ", h: "เงิน + ชื่อเสียง −", ok: { fn: s => { s.gold += 25; return "ชาวบ้านจ่ายเงิน แต่มองคุณไม่ต่างจากโจรอีกกลุ่ม"; }, fame: -3 } }
+    ] },
+  { id: "a_p_band_invite", pol: ["band"], repeat: 2, noCap: true, weight: 2,
+    req: s => s.adult && !s.lord && !isRuler(s) && s.fame >= 18 && s.troops >= 600 && !!inviteCity(s),
+    prio: s => polOn(s, "band") ? 0.3 : 0.04,
+    setup: s => { const c = inviteCity(s); return c ? { cid: c } : false; },
+    badge: "ไร้สังกัด · ชาวเมืองเชิญ", title: s => `ชาวเมือง${cn(s.ctx.cid)}เชิญคุณเป็นผู้นำ`,
+    body: s => { const c = W.cities[s.ctx.cid]; return `${cn(s.ctx.cid)}${c.owner === "none" ? "ไร้เจ้าเมืองมาหลายเดือน" : `ทนการปกครองของ${fnm(s, c.owner)}ไม่ไหว ความสงบเหลือ ${Math.round(c.order)}`} ผู้อาวุโสในเมืองได้ยินชื่อเสียงของกองคุณ จึงแอบส่งคนมาเชิญ บอกว่าถ้าคุณมาถึงหน้าประตู พวกเขาจะเปิดรับ ทหารรักษาเมืองมี ${fmt(c.troops)} นาย`; },
+    choices: [
+      { t: "ยกกองไปรับตำแหน่ง ปักธงตั้งแคว้น", h: "วัดบารมี · ได้เมืองแรก", chanceFn: s => { const c = W.cities[s.ctx.cid]; return clamp(40 + (s.stats.charisma - 50) * 0.6 + s.fame / 3 + (s.troops / Math.max(1, c.troops) - 1) * 10 + (c.owner === "none" ? 15 : 0), 10, 92); },
+        ok: { fn: s => { takeCityP(s, s.ctx.cid, "เปิดประตูรับ"); const c = W.cities[s.ctx.cid]; c.troops = Math.round(s.troops * 0.2) + Math.round(c.troops * 0.5); s.troops -= Math.round(s.troops * 0.2); c.order = 65; s.loc = c.id; return `ชาวเมืองจุดประทัดต้อนรับ ธง${W.playerName}โบกสะบัดเหนือกำแพง${cn(c.id)}`; }, fame: 6, deed: "ชาวเมืองเชิญเป็นผู้นำ ปักธงตั้งแคว้น" },
+        fail: { fn: s => { s.troops = Math.round(s.troops * 0.8); return "ข่าวรั่วถึงเจ้าเมือง ผู้อาวุโสที่เชิญคุณถูกจับ ประตูเมืองปิดตาย"; } } },
+      { t: "ยังไม่พร้อมจะปกครองเมือง", h: "", ok: { txt: "คุณส่งคนไปขอบคุณผู้อาวุโส บอกว่าวันหนึ่งจะกลับมา", fame: 2 } }
+    ] },
+  { id: "a_p_band_hunted", pol: ["band"], repeat: 2, weight: 1.4, req: s => s.adult && !s.lord && polOn(s, "band") && s.troops >= 500,
+    badge: "ไร้สังกัด · ราคาของการรวมพรรคพวก", title: "ก๊กใหญ่ส่งทหารมาปราบ",
+    body: s => `กองของคุณมี ${fmt(s.troops)} คนแล้ว ใหญ่พอให้เจ้าเมืองแถวนี้ไม่สบายใจ ทหารหลวงห้าพันนายยกมาตั้งค่ายห่างไปไม่ถึงวัน ประกาศว่าจะกวาดล้าง "กองโจร" ให้สิ้น`,
+    choices: [
+      { t: "ซุ่มตีในหุบเขา", h: "วัดกลยุทธ์", chanceFn: s => clamp(35 + (s.stats.strategy - 50) * 0.8 + (s.stats.command - 50) * 0.3, 8, 88), ok: { fn: s => { s.troops += 300; return "ทหารหลวงแตกพ่าย ทหารที่ยอมแพ้หลายร้อยคนขอเข้ากองของคุณ"; }, fame: 6, deed: "ซุ่มตีทัพหลวงแตกพ่าย" }, fail: { fn: s => { s.troops = Math.round(s.troops * 0.6); addStats(s, { health: -8 }); return "แผนซุ่มตีแตก กองของคุณกระจัดกระจาย"; } } },
+      { t: "ย้ายค่ายหนีไปที่อื่น", h: "ปลอดภัย · ทหารหนีบางส่วน", ok: { fn: s => { s.troops = Math.round(s.troops * 0.85); const n = ROADS[s.loc] || []; if (n.length) s.loc = rpick(n); return `คุณพากองย้ายไป${cn(s.loc)} ทหารบางส่วนไม่ยอมตามมา`; } } },
+      { t: "ส่งคนไปเจรจาขอสวามิภักดิ์", h: "เข้ารับราชการ", ok: { rank: 1, txt: "เจ้าเมืองยินดีรับกองของคุณเป็นทหารหลวง แต่งตั้งคุณเป็นนายกอง" } }
+    ] }
+];
+/* ซ่องสุมสำเร็จ: ยึดเมืองที่คุมอยู่ ตั้งแคว้น พาทหารลับมาด้วย */
+function plotRise(s) {
+  const cid = plotCity(s); if (!cid) return "ไม่มีเมืองให้ยึด แผนจึงต้องพับไป";
+  const c = W.cities[cid], from = s.lord;
+  s.lord = null; s.switchedLord = true; s.factionChanges = (s.factionChanges || 0) + 1;
+  takeCityP(s, cid, "แยกตัวมาเป็นของ");
+  s.troops += s.secret || 0; s.secret = 0; s.plot = 0; s.policy = "bal"; s.polRole = "ruler"; s.polSince = s.year;
+  c.troops = Math.round(s.troops * 0.2); s.troops -= c.troops; c.order = 50; s.loc = cid;
+  if (!noRel(from)) W.rel[from] = -80;
+  s.gov = null;
+  return `ทหารลับของคุณปิดประตู${cn(cid)} ธงของ${factionName(from, s.year)}ถูกลดลงจากกำแพง ${W.playerName}ถือกำเนิดขึ้น`;
+}
+/* แปลงผล health ให้เข้ารูปแบบเอนจิน */
+POL_CARDS.forEach(ev => ev.choices.forEach(c => ["ok", "fail"].forEach(k => { const o = c[k]; if (o && o.health) { o.st = Object.assign({}, o.st, { health: o.health }); delete o.health; } })));
+POOL_EVENTS.push(...POL_CARDS);
+
+/* ===================================================================
  * SYSTEMS — ชื่อเสียง, เกียรติยศตระกูล, ทรัพยากรแต่ละสาย, คำสั่งประจำช่วง
  * =================================================================== */
 const TROOP_CAP = [0, 100, 1000, 5000, 20000, 50000, 100000, 150000];
@@ -6743,6 +7261,7 @@ function fightCity(s, cid, t, duelWin) {
       if (s.merit >= 4 + s.rank * 2 && s.rank < 6) { s.merit = 0; promoteRank(s, 1); res.notes.push(`เลื่อนยศเป็น “${rankLabel(s)}”`); }
     } else {
       if (!noRel(from)) addRel(s, from, -15, res);
+      s.lastWin = { h: s.year * 2 + (s.half || 0), cid };
       foundRealm(s); c.owner = "player"; c.troops = Math.round(s.troops * 0.15); s.troops -= c.troops; c.order = clamp(c.order - 10, 0, 100); addFame(s, 5, res);
       res.text = `คุณยึด${CITY[cid].name}ได้สำเร็จ ธง${W.playerName}โบกสะบัดเหนือกำแพง`;
     }
@@ -7035,6 +7554,36 @@ function factionKey(f) {
   return "none";
 }
 
+/* ค่าพลังตั้งต้น (ใช้ทั้งตอนเกิดจริงและตอนพรีวิวทายาทในหน้าจบ ให้ตัวเลขตรงกัน)
+ * rolls: ค่าสุ่มฐานที่ล็อกไว้ต่อคน (ทายาท) หรือ null = สุ่มใหม่ */
+function buildStats(cls, talents, heir, play, rolls) {
+  const stats = {}, caps = {}, mults = {};
+  STAT_KEYS.forEach(k => { stats[k] = 4 + (rolls ? rolls[k] : rint(9)) + Math.round((cls.baseBonus[k] || 0) * 0.8); caps[k] = 80; mults[k] = 1; });
+  stats.health += 34;
+  talents.forEach(t => {
+    STAT_KEYS.forEach(k => {
+      if (t.initBonus[k]) stats[k] += Math.round(t.initBonus[k] * 0.75);
+      if (t.mult[k]) mults[k] = t.mult[k] < 1 ? Math.min(mults[k], t.mult[k]) : Math.max(mults[k], Math.min(1.6, 1 + (t.mult[k] - 1) * 0.6));
+      if (t.capBonus[k]) caps[k] += t.capBonus[k];
+    });
+  });
+  if (play) STAT_KEYS.forEach(k => { if (play.st[k]) stats[k] += play.st[k]; });
+  if (heir && heir.edu === "martial") { stats.martial += 8; stats.command += 6; }
+  if (heir && heir.edu === "civil") { stats.strategy += 8; stats.politics += 6; }
+  /* ทายาทเริ่มเล่นตอนโตแล้ว: เติมค่าพลังให้ใกล้คนวัยเดียวกันที่เล่นมาตั้งแต่เด็ก (ราว 80%)
+   * + สายเลือด: ได้ 15% ของส่วนที่พ่อแม่เก่งเกิน 60 และ +5 ในสองด้านที่พ่อแม่ถนัดที่สุด (ลูกบุญธรรมได้ครึ่งเดียว) */
+  let heirBlood = null;
+  if (heir && heir.pst) {
+    const age = heir.startYear - heir.born, f = heir.adopted ? 0.5 : 1;
+    STAT_KEYS.forEach(k => { if (k !== "health") stats[k] = Math.max(stats[k], Math.round(ageNorm(k, age) * 0.8)); });
+    const top = STAT_KEYS.filter(k => k !== "health").sort((a, b) => heir.pst[b] - heir.pst[a]).slice(0, 2);
+    STAT_KEYS.forEach(k => { if (k !== "health") stats[k] += Math.round(Math.max(0, heir.pst[k] - 60) * 0.15 * f); });
+    top.forEach(k => stats[k] += Math.round(5 * f));
+    heirBlood = top;
+  }
+  STAT_KEYS.forEach(k => { caps[k] = Math.min(120, Math.max(65, caps[k])); stats[k] = Math.max(1, Math.min(caps[k], stats[k])); });
+  return { stats, caps, mults, heirBlood };
+}
 function newCharacter(opt) {
   // opt: { era:'1'|'2'|'3'|'random', diff, daily, useKarma, heir:{...} }
   if (opt.daily) {
@@ -7051,27 +7600,14 @@ function newCharacter(opt) {
   const surname = play ? play.surname : heir ? heir.surname : desc ? desc.surname : rpick(SURNAMES);
   const given = play ? play.given : heir && heir.given ? heir.given : rpick(gender === "M" ? MALE_NAMES : FEMALE_NAMES);
   const cls = play ? SOCIAL_CLASSES.find(c => c.id === play.cls) : heir ? SOCIAL_CLASSES.find(c => c.id === heir.classId) : desc ? SOCIAL_CLASSES.find(c => c.id === 4) : pickClass();
-  let talents = play ? play.tals.map(n => TALENTS.find(t => t.name === n)) : rollTalents(rollTalentCount(useKarma), useKarma);
+  let talents = play ? play.tals.map(n => TALENTS.find(t => t.name === n)) : heir && heir.gift ? heir.gift.tal.map(id => TALENTS[id - 1]) : rollTalents(rollTalentCount(useKarma), useKarma);
   if (desc && !talents.some(t => t.name === desc.tal)) talents.unshift(TALENTS.find(t => t.name === desc.tal));
   if (opt.talentPick && !talents.some(t => t.id === +opt.talentPick)) talents.unshift(TALENTS[+opt.talentPick - 1]);
   talents = talents.filter(Boolean).slice(0, 5);
   if (useKarma) meta.karma = Math.max(0, meta.karma - Math.min(5, meta.karma));
 
-  const stats = {}, caps = {}, mults = {};
-  STAT_KEYS.forEach(k => { stats[k] = 4 + rint(9) + Math.round((cls.baseBonus[k] || 0) * 0.8); caps[k] = 80; mults[k] = 1; });
-  stats.health += 34;
-  talents.forEach(t => {
-    meta.talents[t.id] = true;
-    STAT_KEYS.forEach(k => {
-      if (t.initBonus[k]) stats[k] += Math.round(t.initBonus[k] * 0.75);
-      if (t.mult[k]) mults[k] = t.mult[k] < 1 ? Math.min(mults[k], t.mult[k]) : Math.max(mults[k], Math.min(1.6, 1 + (t.mult[k] - 1) * 0.6));
-      if (t.capBonus[k]) caps[k] += t.capBonus[k];
-    });
-  });
-  if (play) STAT_KEYS.forEach(k => { if (play.st[k]) stats[k] += play.st[k]; });
-  if (heir && heir.edu === "martial") { stats.martial += 6; stats.command += 4; }
-  if (heir && heir.edu === "civil") { stats.strategy += 6; stats.politics += 4; }
-  STAT_KEYS.forEach(k => { caps[k] = Math.min(120, Math.max(65, caps[k])); stats[k] = Math.max(1, Math.min(caps[k], stats[k])); });
+  talents.forEach(t => { meta.talents[t.id] = true; });
+  const { stats, caps, mults, heirBlood } = buildStats(cls, talents, heir, play, heir && heir.gift ? heir.gift.roll : null);
 
   const birthYear = play ? play.born : heir ? heir.born : desc ? 198 + rint(8) : era.birthYear + (opt.daily || era.id === 4 ? 0 : rint(3));
   const s = {
@@ -7098,9 +7634,9 @@ function newCharacter(opt) {
   if (heir) s.fame = Math.round((heir.fame || 0) * 0.3);
   if (desc) { s.fame = 15; Object.assign(s.bonds, desc.bond); }
   if (play) s.fame = 10;
-  if (desc) equipRelic(s, desc.relic); else if (play && play.relic) equipRelic(s, play.relic); else if (cls.giftRelic) equipRelic(s, rpick(RELICS.filter(r => r.id !== "w3" && r.id !== "t5" && r.id !== "w6")).id);
+  if (desc) equipRelic(s, desc.relic); else if (play && play.relic) equipRelic(s, play.relic); else if (cls.giftRelic && !heir) equipRelic(s, rpick(RELICS.filter(r => r.id !== "w3" && r.id !== "t5" && r.id !== "w6")).id);
   if (heir && heir.arsenal) heir.arsenal.forEach(id => equipRelic(s, id)); else if (heir && heir.weaponId) equipRelic(s, heir.weaponId);
-  if (heir) { applyLegacy(s, heir.inherit); heirFamily(s, heir); s.pending = null; W.grace = s.year + 1; s.legacyNote = legacyText(heir.inherit, s.year); }
+  if (heir) { applyLegacy(s, heir.inherit); heirFamily(s, heir); s.pending = null; W.grace = s.year + 1; s.legacyNote = legacyText(heir.inherit, s.year) + (heirBlood ? ` · สายเลือดถนัด${heirBlood.map(k => STAT_META[k].label || STAT_META[k].name || k).join("และ")}` : ""); }
   if (s.age >= 16) comeOfAge(s);
   if (heir && typeof syncFaction === "function") syncFaction(s);
   if (heir && s.flags.emperor && citiesOf("player").length) { s.rank = 7; s.peakRank = Math.max(s.peakRank, 7); }
@@ -7266,7 +7802,7 @@ function pickEvent(s, prevYear) {
     let el = pool.filter(okPool);
     if (el.length) {
       const seen = s.seen || {};
-      const wOf = e => (e.weight || 1) / (1 + (seen[e.id] || 0) * 0.7);
+      const wOf = e => (e.weight || 1) * polMult(s, e) / (1 + (seen[e.id] || 0) * 0.7);
       /* การ์ดเล่าเรื่องชุดใหม่ (e.flavor) แข่งกันเฉพาะในโควตาการ์ดเล่าเรื่องเดิม
        * การ์ดกลไกหลักจึงออกบ่อยเท่าเดิม ไม่ถูกการ์ดใหม่เบียดจังหวะเลื่อนยศ/ขยายแคว้น */
       let wc = 0, wo = 0, wn = 0;
@@ -7326,6 +7862,7 @@ function step(s) {
   if (s.adult) {
     const notes = lifeTurn(s);
     dynTick(s);
+    policyTick(s, notes);
     notes.forEach(n => addLog(s, n, true));
     s._turnNotes = notes;
   } else if (years) addLog(s, rpick(ROUTINE_CHILD), false, d);
@@ -7531,6 +8068,35 @@ function portraitTitle(s) {
 /* ยุคที่เล่นได้: ต่อจากรวมแผ่นดิน ค.ศ. 280 ไปถึงจิ้นตะวันออก จนเล่าอวี้ตั้งราชวงศ์ซ่ง (ค.ศ. 420) ให้ตระกูลสืบได้ราว 5–7 รุ่น */
 const ERA_END = 420, HEIR_LAST = 408;
 /* ลูกที่สืบสกุลได้: ยังมีชีวิต (ไม่ตายในสนามรบก่อนพ่อแม่) */
+/* ค่าพลังเฉลี่ยของคนที่เล่นมาตั้งแต่เกิด ตามอายุ (วัดจากบอทเล่น 300 ชีวิต) */
+const AGE_NORM = { 20: [49, 30, 38, 34, 59], 30: [58, 43, 48, 45, 75], 40: [67, 58, 61, 55, 83], 50: [78, 75, 73, 62, 88], 60: [84, 86, 81, 67, 90], 70: [89, 93, 86, 71, 91] };
+function ageNorm(k, age) {
+  const i = ["martial", "command", "strategy", "politics", "charisma"].indexOf(k);
+  if (i < 0 || age < 16) return 0;
+  const a = Math.max(20, Math.min(70, age)), lo = Math.min(70, Math.floor(a / 10) * 10), hi = Math.min(70, lo + 10);
+  const t = hi === lo ? 0 : (a - lo) / 10;
+  return AGE_NORM[lo][i] + (AGE_NORM[hi][i] - AGE_NORM[lo][i]) * t;
+}
+/* พรสวรรค์และค่าสุ่มฐานของลูกแต่ละคน: สุ่มครั้งเดียวแล้วติดตัว เพื่อให้หน้าเลือกทายาทบอกได้จริง */
+function childGift(c) {
+  if (!c.gift) {
+    const tal = rollTalents(rollTalentCount(false), false).map(t => t.id), roll = {};
+    STAT_KEYS.forEach(k => roll[k] = rint(9));
+    c.gift = { tal, roll };
+  }
+  return c.gift;
+}
+/* พรีวิวค่าพลังถ้าเลือกลูกคนนี้สืบสกุล (สูตรเดียวกับ newCharacter) */
+function heirPreview(s, c) {
+  const pr = s.peakRank, cls = SOCIAL_CLASSES.find(x => x.id === (pr >= 6 ? 5 : pr >= 4 ? 4 : pr >= 2 ? 3 : 2));
+  const g = childGift(c), talents = g.tal.map(id => TALENTS[id - 1]).filter(Boolean);
+  const b = buildStats(cls, talents, { edu: c.edu, startYear: s.year + 1, born: c.born, pst: s.stats, adopted: !!c.adopted }, null, g.roll);
+  /* ของประจำตระกูลที่ทายาทจะได้ (อาวุธ ม้า ตำรา) บวกค่าพลังเหมือนตอนเกิดจริง */
+  const tmp = { stats: b.stats, caps: b.caps, arsenal: [], tomes: [], weapon: null, horse: null }, keep = Object.assign({}, meta.relics);
+  if (s.arsenal && s.arsenal.length) s.arsenal.forEach(id => equipRelic(tmp, id)); else if (s.weapon) equipRelic(tmp, s.weapon.id);
+  meta.relics = keep;
+  return { stats: tmp.stats, talents, blood: b.heirBlood };
+}
 function heirCands(s) {
   const fallen = new Set((s.lieut || []).filter(l => l.child && !l.alive).map(l => l.name));
   return s.children.filter(c => !fallen.has(c.name));
@@ -7558,7 +8124,7 @@ function heirInfo(s, result) {
     surname: s.surname, given: c.name.slice(s.surname.length), gender: c.gender, born: c.born, startYear,
     classId: pr >= 6 ? 5 : pr >= 4 ? 4 : pr >= 2 ? 3 : 2, faction: s.faction, city: s.city, edu: c.edu,
     weaponId: s.weapon ? s.weapon.id : null, arsenal: (s.arsenal || []).slice(),
-    fame: s.fame, married: c.married || null, kids: c.kids || [],
+    fame: s.fame, married: c.married || null, kids: c.kids || [], pst: Object.assign({}, s.stats), adopted: !!c.adopted, gift: childGift(c),
     dynasty: { gen: result.dyn.gen + 1, total: result.dyn.total, founder: result.dyn.founder, line: result.dyn.line, parentRank: pr, network: s.network, goals: result.dyn.goals, held: result.dyn.held },
     inherit: heirLegacy(s, c)
   };
@@ -7704,6 +8270,7 @@ function autoPlay(opt, policy) {
   let guard = 0;
   while (s.alive && guard++ < 400) {
     if (s.nextEvent) { s.pending = s.nextEvent; s.nextEvent = null; }
+    if (opt.polBot && s.adult && curPolicy(s) && canChangePolicy(s)) { const want = opt.polBot(s, policyRole(s)); if (want && want !== s.policy) setPolicy(s, want); }
     const r = s.pending ? "event" : step(s);
     if (r === "event") {
       const ev = ALL_EVENTS[s.pending];
@@ -8512,6 +9079,21 @@ function renderBirth() {
 
 /* ---------------- เกม ---------------- */
 function fChip(f) { const k = factionKey(f); return `<span class="chip f-${k}">${esc(f)}</span>`; }
+/* แถบนโยบายช่วงนี้ (เหนือการ์ด) */
+function renderPolicyBar(s) {
+  const el = $("polBar"); if (!el) return;
+  const pol = curPolicy(s);
+  if (!pol || s.daily) { el.innerHTML = ""; return; }
+  const role = policyRole(s), list = POLICIES[role], can = canChangePolicy(s);
+  const roleName = { ruler: "เจ้าแคว้น", serve: "รับราชการ", free: "ไร้สังกัด" }[role];
+  el.innerHTML = `<div class="pol"><div class="pol-h"><b>นโยบายช่วงนี้</b><span>${roleName} · ${can ? "เปลี่ยนได้ตอนนี้" : `เปลี่ยนได้อีกครั้ง ค.ศ. ${s.polSince + 1}`}</span></div>
+    <div class="pol-b">${list.map(p => `<button class="${p.id === pol.id ? "on" : ""}" data-p="${p.id}" ${!can && p.id !== pol.id ? "disabled" : ""}><i>${p.ico}</i><span>${esc(p.name)}</span></button>`).join("")}</div>
+    <div class="pol-d">${esc(pol.desc)}${pol.cost ? `<br><span class="pol-c">ราคา: ${esc(pol.cost)}</span>` : ""}</div></div>`;
+  el.querySelectorAll("button[data-p]").forEach(b => b.onclick = () => {
+    if (b.dataset.p === s.policy) return;
+    if (setPolicy(s, b.dataset.p)) { saveGame(s); Stats.count("policy/" + role + "-" + b.dataset.p, "เลือกนโยบาย"); renderPolicyBar(s); }
+  });
+}
 function renderGame() {
   const s = S;
   $("whoPf").innerHTML = Portrait.draw(portraitSpec(s));
@@ -8523,6 +9105,7 @@ function renderGame() {
   $("whoHp").style.width = Math.min(100, s.stats.health) + "%";
   $("world").textContent = getWorldBanner(s.year);
 
+  renderPolicyBar(s);
   const box = $("stage");
   if (s.pending) {
     const ev = ALL_EVENTS[s.pending];
@@ -8784,9 +9367,22 @@ function renderHeir(s, r) {
   $("heirNote").textContent = hn; $("heirNote").classList.toggle("hidden", !hn);
   /* เลือกได้ว่าลูกคนไหนสืบสกุล */
   const cands = heir ? (s._kidOrder || (s._kidOrder = heirCands(s).slice().sort((a, b) => a.born - b.born))) : [];
-  $("heirPick").innerHTML = cands.length > 1 ? `<small>เลือกผู้สืบสกุล:</small> ` + cands.map((c, i) => `<button class="chip${c === s.children[0] ? " on" : ""}" data-k="${i}">${esc(c.name)} · ${c.gender === "M" ? "ช" : "ญ"} ${Math.max(0, s.year - c.born)} ปี${c.adopted ? " (บุญธรรม)" : c.concub ? " (อนุ)" : ""}</button>`).join("") : "";
-  $("heirPick").classList.toggle("hidden", cands.length < 2);
-  $("heirPick").querySelectorAll("button").forEach(b => b.onclick = () => {
+  /* การ์ดผู้สืบสกุล: ค่าพลังที่จะได้จริงตอนเริ่มเล่น + พรสวรรค์ติดตัว ให้ผู้เล่นตัดสินใจ */
+  const SK = ["martial", "command", "strategy", "politics", "charisma"], SN = { martial: "บู๊", command: "นำทัพ", strategy: "กลยุทธ์", politics: "ปกครอง", charisma: "บารมี" };
+  const RC = { legend: "#b8860b", rare: "#9b2c22", double: "#5b4a8a" };
+  $("heirPick").innerHTML = !cands.length ? "" : `<div class="hp-h">${cands.length > 1 ? "เลือกผู้สืบสกุล · กดที่การ์ดเพื่อเลือก" : "ผู้สืบสกุล"}</div>` + cands.map((c, i) => {
+    const pv = heirPreview(s, c), age = Math.max(0, s.year + 1 - c.born);
+    const tag = c.adopted ? "บุตรบุญธรรม" : c.concub ? "ลูกอนุ" : c.gender === "M" ? "บุตรชาย" : "บุตรสาว";
+    const edu = c.edu === "martial" ? " · เรียนสายบู๊" : c.edu === "civil" ? " · เรียนสายบุ๋น" : "";
+    return `<button class="hp-card${c === s.children[0] ? " on" : ""}" data-k="${i}">
+      <div class="hp-n"><b>${esc(c.name)}</b><span>${tag} · ${age} ปี${edu}</span></div>
+      <div class="hp-st">${SK.map(k => `<div><i>${SN[k]}</i><em><s style="width:${Math.min(100, pv.stats[k] / 1.2)}%"></s></em><b>${pv.stats[k]}</b></div>`).join("")}</div>
+      <div class="hp-tal">${pv.talents.length ? pv.talents.map(tl => `<span style="${RC[tl.rarity] ? `color:${RC[tl.rarity]};border-color:${RC[tl.rarity]}` : ""}">${esc(tl.name)}</span>`).join("") : `<span class="none">ไม่มีพรสวรรค์ติดตัว</span>`}</div>
+      ${c === s.children[0] && pv.talents.length ? `<div class="hp-desc">${pv.talents.map(tl => `<div><b>${esc(tl.name)}</b> ${esc(tl.desc || "")}</div>`).join("")}</div>` : ""}
+    </button>`;
+  }).join("");
+  $("heirPick").classList.toggle("hidden", !cands.length);
+  $("heirPick").querySelectorAll(".hp-card").forEach(b => b.onclick = () => {
     const c = cands[+b.dataset.k]; s.children.splice(s.children.indexOf(c), 1); s.children.unshift(c); s._heirPicked = true;
     renderHeir(s, r);
   });
@@ -8869,6 +9465,7 @@ function boot() {
   loadMeta();
   bind();
   bindDonate();
+  bindTransfer();
   renderTitle();
   Stats.show();
   if (meta.lives === 0 && !localStorage.getItem("samkok_seen_howto")) { try { localStorage.setItem("samkok_seen_howto", "1"); } catch (e) {} setTimeout(() => $("btnHow").click(), 400); }
@@ -8944,6 +9541,7 @@ function renderGame() {
   $("gTabs").querySelectorAll("button").forEach(b => b.onclick = () => { gTab = b.dataset.t; Sound.tap(); renderGame(); requestAnimationFrame(() => $("gTabs").scrollIntoView({ behavior: "smooth", block: "start" })); });
   ["map", "char", "log"].forEach(k => $("p_" + k).classList.toggle("hidden", gTab !== k));
 
+  renderPolicyBar(s);
   // เหตุการณ์ที่รอตัดสินใจ: แสดงบนสุดเสมอ
   const box = $("stage");
   if (s.pending) renderEventCard(box);
@@ -9246,10 +9844,106 @@ function openDonate(from) {
   $("donateOk").onclick = () => $("ov").classList.add("hidden");
 }
 function bindDonate() {
-  const t = $("btnDonate"), e = $("btnDonateEnd");
+  const t = $("btnDonate"), e = $("btnDonateEnd"), b = $("btnDonateBar"), q = $("donateEndQr");
   if (t) t.onclick = () => openDonate("title");
   if (e) e.onclick = () => openDonate("end");
+  if (b) b.onclick = () => openDonate("bar");
+  if (q) { q.src = DONATE_QR; q.onclick = () => openDonate("end-qr"); }
 }
+
+/* ===================================================================
+ * TRANSFER — รหัสย้ายเครื่อง: แพ็กเซฟทั้งหมด (ชีวิตที่เล่นค้าง + ความคืบหน้าถาวร)
+ * เป็นข้อความเดียว ส่งเข้า LINE ตัวเองแล้วไปวางในเครื่องใหม่ ไม่มีเซิร์ฟเวอร์ ไม่เก็บข้อมูลใคร
+ * รูปแบบ: "SK1." + base64url(deflate-raw(JSON)) หรือ "SK0." + base64url(JSON) ถ้าเบราว์เซอร์บีบอัดไม่ได้
+ * =================================================================== */
+const XFER_KEYS = () => Object.keys(localStorage).filter(k => k.startsWith("samkok"));
+const b64u = {
+  enc: u8 => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); },
+  dec: t => { const s = atob(t.replace(/-/g, "+").replace(/_/g, "/")); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+};
+async function pipeBytes(u8, stream) { return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(stream)).arrayBuffer()); }
+async function makeXferCode() {
+  if (S && S.alive) saveGame(S);
+  saveMeta();
+  const data = { t: Date.now(), d: {} };
+  XFER_KEYS().forEach(k => data.d[k] = localStorage.getItem(k));
+  const raw = new TextEncoder().encode(JSON.stringify(data));
+  if (typeof CompressionStream === "function") {
+    try { return "SK1." + b64u.enc(await pipeBytes(raw, new CompressionStream("deflate-raw"))); } catch (e) {}
+  }
+  return "SK0." + b64u.enc(raw);
+}
+async function readXferCode(code) {
+  code = (code || "").replace(/\s+/g, "");
+  const m = code.match(/^SK([01])\.([A-Za-z0-9_-]+)$/);
+  if (!m) throw new Error("รูปแบบรหัสไม่ถูกต้อง");
+  let data;
+  try {
+    let bytes = b64u.dec(m[2]);
+    if (m[1] === "1") bytes = await pipeBytes(bytes, new DecompressionStream("deflate-raw"));
+    data = JSON.parse(new TextDecoder().decode(bytes));
+  } catch (e) { throw new Error("รหัสไม่ครบหรือถูกตัด ลองคัดลอกใหม่ทั้งหมดอีกครั้ง"); }
+  if (!data || !data.d || !data.d[META_KEY]) throw new Error("รหัสนี้ไม่มีข้อมูลเซฟ");
+  return data;
+}
+function xferSummary(d) {
+  try { const m = JSON.parse(d[META_KEY] || "{}"), sv = d[SAVE_KEY] ? JSON.parse(d[SAVE_KEY]) : null;
+    return `เล่นมาแล้ว ${m.lives || 0} ชาติ${sv ? ` · มีชีวิตที่เล่นค้าง: ${sv.name} อายุ ${sv.age} (ค.ศ. ${sv.year})` : ""}`; } catch (e) { return ""; }
+}
+function openTransfer() {
+  $("ov").classList.remove("hidden");
+  $("sheet").innerHTML = `<div class="xfer">
+    <div class="sec-h">ย้ายเครื่อง / สำรองเซฟ</div>
+    <p class="muted">เซฟของเกมอยู่ในเบราว์เซอร์ของเครื่องนี้เท่านั้น ถ้าจะเล่นต่อในเครื่องอื่น ให้สร้างรหัสย้ายเครื่อง ส่งเข้า LINE หรืออีเมลตัวเอง แล้วนำไปวางในเครื่องใหม่</p>
+    <div class="xf-box"><b>1. เครื่องเดิม: สร้างรหัส</b>
+      <button class="btn primary" id="xfMake"><span>สร้างรหัสย้ายเครื่อง</span><span class="r">รวมชีวิตที่เล่นค้าง + ความคืบหน้าทั้งหมด</span></button>
+      <textarea id="xfOut" readonly class="hidden" rows="4"></textarea>
+      <div class="xf-row hidden" id="xfBtns"><button class="btn red" id="xfCopy">คัดลอกรหัส</button><button class="btn ghost" id="xfShare">ส่งต่อ (LINE ฯลฯ)</button></div>
+      <p class="muted hidden" id="xfMsg1"></p></div>
+    <div class="xf-box"><b>2. เครื่องใหม่: วางรหัส</b>
+      <textarea id="xfIn" rows="4" placeholder="วางรหัสที่ขึ้นต้นด้วย SK1. ที่นี่"></textarea>
+      <button class="btn" id="xfCheck"><span>ตรวจรหัส</span><span class="r">ยังไม่ทับเซฟ</span></button>
+      <p class="muted hidden" id="xfMsg2"></p>
+      <button class="btn red hidden" id="xfApply"><span>ยืนยันย้ายเซฟมาเครื่องนี้</span><span class="r">เซฟเดิมในเครื่องนี้จะถูกแทนที่</span></button></div>
+    <button class="btn ghost" id="xfClose">ปิด</button>
+  </div>`;
+  $("xfClose").onclick = () => $("ov").classList.add("hidden");
+  let code = "", pending = null;
+  $("xfMake").onclick = async () => {
+    try {
+      code = await makeXferCode();
+      $("xfOut").value = code; $("xfOut").classList.remove("hidden"); $("xfBtns").classList.remove("hidden");
+      $("xfMsg1").textContent = `รหัสยาว ${code.length.toLocaleString()} ตัวอักษร · กดคัดลอกแล้วส่งเข้า LINE ตัวเอง (รหัสนี้คือเซฟของคุณ อย่าส่งให้คนอื่น)`;
+      $("xfMsg1").classList.remove("hidden");
+      Stats.count("xfer-make", "สร้างรหัสย้ายเครื่อง");
+    } catch (e) { $("xfMsg1").textContent = "สร้างรหัสไม่สำเร็จ: " + e.message; $("xfMsg1").classList.remove("hidden"); }
+  };
+  $("xfCopy").onclick = async () => {
+    try { await navigator.clipboard.writeText(code); $("xfMsg1").textContent = "คัดลอกแล้ว ✓ ไปวางในแชต LINE ของตัวเองได้เลย"; }
+    catch (e) { $("xfOut").select(); document.execCommand("copy"); $("xfMsg1").textContent = "คัดลอกแล้ว ✓"; }
+  };
+  $("xfShare").onclick = async () => {
+    if (navigator.share) { try { await navigator.share({ title: "รหัสย้ายเครื่อง สามก๊ก: ลิขิตชะตาพันปี", text: code }); } catch (e) {} }
+    else $("xfCopy").onclick();
+  };
+  $("xfCheck").onclick = async () => {
+    $("xfApply").classList.add("hidden");
+    try {
+      pending = await readXferCode($("xfIn").value);
+      $("xfMsg2").textContent = "รหัสใช้ได้ ✓ " + xferSummary(pending.d) + ` · สร้างเมื่อ ${new Date(pending.t).toLocaleString("th-TH")}`;
+      $("xfApply").classList.remove("hidden");
+    } catch (e) { pending = null; $("xfMsg2").textContent = "ใช้ไม่ได้: " + (e.message || "รหัสไม่ครบ ลองคัดลอกใหม่ทั้งหมด"); }
+    $("xfMsg2").classList.remove("hidden");
+  };
+  $("xfApply").onclick = () => {
+    if (!pending) return;
+    XFER_KEYS().forEach(k => localStorage.removeItem(k));
+    Object.entries(pending.d).forEach(([k, v]) => { if (k.startsWith("samkok") && typeof v === "string") localStorage.setItem(k, v); });
+    Stats.count("xfer-apply", "ย้ายเซฟเข้าเครื่องใหม่");
+    location.reload();
+  };
+}
+function bindTransfer() { const b = $("btnXfer"); if (b) b.onclick = openTransfer; }
 
 boot();
 })();</script>
