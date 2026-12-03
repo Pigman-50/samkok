@@ -431,6 +431,8 @@ details.fold>summary small{font-family:var(--body);font-weight:400;font-size:12.
 /* ยอดผู้เล่นหน้าแรก */
 .play-count{text-align:center;font-size:13.5px;color:var(--ink3);margin:-4px 0 14px}
 .play-count b{color:var(--red);font-family:var(--serif);font-weight:700}
+
+.btn.fbgroup{background:#1f4e9c;border-color:#1f4e9c;color:#fbf3e3;text-decoration:none}.btn.fbgroup .r{color:#dfe7f5}
 .heir-pick{display:grid;grid-template-columns:1fr;gap:8px;margin:2px 0 8px;font-size:13px}.hp-h{font-size:13px;opacity:.75}.hp-card{display:block;width:100%;text-align:left;border:1.5px solid var(--line,#c9b79a);background:rgba(255,255,255,.35);border-radius:6px;padding:9px 11px;font:inherit;color:inherit;cursor:pointer}.hp-card.on{border:2.5px solid var(--red,#9b2c22);background:rgba(155,44,34,.07)}.hp-n{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}.hp-n b{font-size:15.5px}.hp-n span{font-size:12px;opacity:.75}.hp-card.on .hp-n b{color:var(--red,#9b2c22)}.hp-st{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:7px 0 6px}.hp-st div{text-align:center}.hp-st i{font-style:normal;font-size:11px;opacity:.7;display:block}.hp-st em{display:block;height:4px;background:rgba(0,0,0,.1);margin:2px 0}.hp-st s{display:block;height:100%;background:var(--ink,#1c1713);text-decoration:none}.hp-st b{font-size:14px}.hp-tal{display:flex;flex-wrap:wrap;gap:4px}.hp-tal span{font-size:11.5px;border:1px solid currentColor;border-radius:10px;padding:1px 8px;opacity:.9}.hp-tal .none{opacity:.5;border-style:dashed}.hp-desc{margin-top:8px;padding-top:6px;border-top:1px dashed var(--line,#c9b79a);font-size:12px;line-height:1.5;opacity:.9}.hp-desc b{color:var(--red,#9b2c22)}.heir-pick .chip{border:1px solid var(--line,#c9b79a);background:transparent;border-radius:14px;padding:4px 10px;font:inherit;cursor:pointer;color:inherit}.heir-pick .chip.on{background:var(--red,#9b2c22);color:#fff;border-color:transparent}
 </style>
 </head>
@@ -460,6 +462,7 @@ details.fold>summary small{font-family:var(--body);font-weight:400;font-size:12.
     <button class="btn" id="btnDaily"><span>ชะตาประจำวัน</span><span class="r"></span></button>
     <div class="row"><button class="btn ghost" id="btnArc">หอจดหมายเหตุ</button><button class="btn ghost" id="btnBoard">ทำเนียบอันดับ</button></div>
     <div class="row"><button class="btn ghost" id="btnHow">วิธีเล่น</button><button class="btn ghost" id="btnXfer">ย้ายเครื่อง</button></div>
+    <a class="btn fbgroup" id="btnGroup" href="https://www.facebook.com/groups/1413694970696877" target="_blank" rel="noopener"><span>👥 เข้ากลุ่มผู้เล่น</span><span class="r">อวดราชวงศ์ · แจ้งบั๊ก · ข่าวอัปเดต</span></a>
   </div>
   <div class="donate-box" id="donateTitle">
     <div class="db-t">☕ เกมนี้ฟรี ไม่มีโฆษณา</div>
@@ -562,6 +565,7 @@ details.fold>summary small{font-family:var(--body);font-weight:400;font-size:12.
     <div class="heir-pick hidden" id="heirPick"></div>
     <p class="muted hidden" id="heirNote" style="font-size:13.5px;margin:-4px 2px 4px"></p>
     <button class="btn primary" id="btnShare"><span>แชร์การ์ดพงศาวดาร</span><span class="r">รูปพร้อมโพสต์</span></button>
+    <a class="btn fbgroup" id="btnGroupEnd" href="https://www.facebook.com/groups/1413694970696877" target="_blank" rel="noopener"><span>👥 อวดผลในกลุ่มผู้เล่น</span><span class="r">แคปมาโพสต์</span></a>
   </div>
   <div class="sec-h" style="margin-top:8px">ทำเนียบอันดับ <small id="lbState"></small></div>
   <div class="lb-form" id="lbForm"><input id="lbName" maxlength="20" placeholder="ชื่อที่จะจารึก" autocomplete="nickname"><button class="btn primary" id="lbSend">จารึก</button></div>
@@ -9101,6 +9105,7 @@ const Sound = (function () {
   };
 })();
 
+const GROUP_URL = "https://www.facebook.com/groups/1413694970696877";
 /* ===================================================================
  * SHARE CARD — วาดการ์ดพงศาวดาร 1080×1350 สำหรับแชร์ลงโซเชียล
  * LB — ทำเนียบอันดับ (Google Apps Script) — ใช้ google.script.run ถ้าเปิดผ่าน Apps Script
@@ -9164,9 +9169,11 @@ const ShareCard = {
     $("sheet").innerHTML = `<div class="kicker">การ์ดพงศาวดาร</div>
       <img src="${url}" alt="การ์ดพงศาวดาร" style="width:100%;display:block;border:1.5px solid var(--ink);margin:10px 0">
       <p class="muted" style="font-size:13px;margin:0 0 12px">บนมือถือ กดค้างที่รูปเพื่อบันทึกหรือแชร์</p>
-      <div class="row">${canShare ? `<button class="btn red" id="shGo">แชร์</button>` : ""}<a class="btn primary" id="shDl" href="${url}" download="${file.name}" style="text-decoration:none">ดาวน์โหลด</a><button class="btn ghost" id="shX">ปิด</button></div>`;
+      <div class="row">${canShare ? `<button class="btn red" id="shGo">แชร์</button>` : ""}<a class="btn primary" id="shDl" href="${url}" download="${file.name}" style="text-decoration:none">ดาวน์โหลด</a><button class="btn ghost" id="shX">ปิด</button></div>
+      <a class="btn fbgroup" id="shGroup" href="${GROUP_URL}" target="_blank" rel="noopener" style="margin-top:10px"><span>👥 โพสต์อวดในกลุ่มผู้เล่น</span><span class="r">แนบรูปนี้</span></a>`;
+    $("shGroup").onclick = () => { if (typeof Stats !== "undefined") Stats.count("click/group-share", "อวดผลในกลุ่ม"); };
     $("shX").onclick = () => $("ov").classList.add("hidden");
-    if (canShare) $("shGo").onclick = async () => { try { await navigator.share({ files: [file], title: "สามก๊ก: ลิขิตชะตาพันปี", text: `${s.name} — ${ENDING_DEFS[r.endingId].title} (${r.grade} ${r.score} คะแนน)` }); } catch (e) {} };
+    if (canShare) $("shGo").onclick = async () => { try { await navigator.share({ files: [file], title: "สามก๊ก: ลิขิตชะตาพันปี", text: `${s.name} — ${ENDING_DEFS[r.endingId].title} (${r.grade} ${r.score} คะแนน)\nมาอวดราชวงศ์กันในกลุ่มผู้เล่น ${GROUP_URL}` }); } catch (e) {} };
   }
 };
 
@@ -10155,7 +10162,7 @@ function openTransfer() {
     location.reload();
   };
 }
-function bindTransfer() { const b = $("btnXfer"); if (b) b.onclick = openTransfer; }
+function bindTransfer() { const b = $("btnXfer"); if (b) b.onclick = openTransfer; const g = $("btnGroup"); if (g) g.addEventListener("click", () => { if (typeof Stats !== "undefined") Stats.count("click/group", "เข้ากลุ่มผู้เล่น"); }); const ge = $("btnGroupEnd"); if (ge) ge.addEventListener("click", () => { if (typeof Stats !== "undefined") Stats.count("click/group-end", "เข้ากลุ่มจากหน้าจบ"); }); }
 
 boot();
 })();</script>
