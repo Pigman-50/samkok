@@ -6468,6 +6468,152 @@ function plotRise(s) {
 POL_CARDS.forEach(ev => ev.choices.forEach(c => ["ok", "fail"].forEach(k => { const o = c[k]; if (o && o.health) { o.st = Object.assign({}, o.st, { health: o.health }); delete o.health; } })));
 POOL_EVENTS.push(...POL_CARDS);
 
+/* ===== หลังรวมแผ่นดิน (v2.9) =====
+   ครองครบทุกหัวเมือง → การ์ด u_unify ให้เลือก "ปิดตำนาน" (ฉากจบผู้รวมแผ่นดิน) หรือ "ครองราชย์ต่อ"
+   ครองต่อ → บททดสอบของผู้ปกครองใต้หล้า: ชายแดน กบฏ ราชสำนัก รัชทายาท โครงการใหญ่ และโอกาสสละราชสมบัติ */
+
+const unifyRuling = s => !!s.flags.unifyRule && isRuler(s);
+const realmSize = () => citiesOf("player").length;
+const SEAL_BONUS = 30;
+
+/* ปิดตำนาน: ฉากจบของผู้รวมแผ่นดิน (ไม่มีรุ่นต่อ) */
+function sealLegend(s, how) {
+  s.flags.emperor = true; s.flags.legendSealed = true;
+  s.rank = 7; s.peakRank = 7;
+  s.deeds.push(Y(s) + ` ${how === "abdicate" ? "สละราชสมบัติ" : "สถาปนาราชวงศ์"} ปิดตำนานตระกูล${s.surname}`);
+  addNews(s.year, `ราชวงศ์ตระกูล${s.surname}ปกครองใต้หล้าทั้ง ${realmSize()} หัวเมือง`, true);
+  s.alive = false;
+  s.deathCause = how === "abdicate"
+    ? `สละราชสมบัติให้ลูกหลานในวัย ${s.age} ปี (ค.ศ. ${s.year}) แล้วใช้ชีวิตที่เหลือเงียบ ๆ ในวังหลัง ราชวงศ์ตระกูล${s.surname}ปกครองแผ่นดินสืบมาอีกหลายชั่วคน`
+    : `ขึ้นครองราชย์เป็นปฐมกษัตริย์แห่งราชวงศ์ตระกูล${s.surname}ในวัย ${s.age} ปี (ค.ศ. ${s.year}) ใต้หล้าที่แตกแยกมานานกลับสงบสุข และชื่อของคุณถูกจารึกเป็นบทแรกของพงศาวดารราชวงศ์ใหม่`;
+}
+
+/* เสียหัวเมืองให้กบฏ (ให้มีเมืองกลับไปยึดคืน) */
+function loseCityToRebels(s, pick) {
+  const own = citiesOf("player").filter(c => c.id !== s.loc);
+  if (!own.length) return null;
+  const c = pick ? (own.find(pick) || own[0]) : rpick(own);
+  c.owner = "none"; c.touched = true; c.troops = Math.round(c.pop * 0.03); c.order = Math.min(c.order, 30);
+  syncFaction(s);
+  return c;
+}
+const NORTHISH = id => typeof NORTH_CITIES !== "undefined" && NORTH_CITIES.includes(id);
+
+const UNIFY_CARDS = [
+  { id: "u_unify", chainOnly: true, noSpecial: true,
+    badge: "ใต้หล้ารวมเป็นหนึ่ง", title: "แผ่นดินที่แตกแยกมานาน รวมเป็นหนึ่งแล้ว",
+    body: s => `ธงตระกูล${s.surname}โบกสะบัดเหนือทั้ง ${realmSize()} หัวเมือง ไม่มีแคว้นใดเหลือให้ต่อกรอีก ขุนนางและแม่ทัพคุกเข่าเต็มลานท้องพระโรง เสียงถวายพระพรดังไปถึงนอกกำแพงวัง ทุกคนรอฟังว่าคุณจะพาราชวงศ์ใหม่ไปทางไหน`,
+    choices: [
+      { t: "สถาปนาราชวงศ์ ปิดตำนานไว้ ณ จุดสูงสุด", h: `จบเรื่อง · ฉากจบผู้รวมแผ่นดิน · คะแนนราชวงศ์ +${SEAL_BONUS}`,
+        ok: { fn: s => { sealLegend(s, "found"); return `คุณขึ้นประทับบัลลังก์มังกร ประกาศศักราชใหม่ของราชวงศ์ตระกูล${s.surname} เรื่องเล่าของคุณจบลงตรงจุดที่สูงที่สุดที่คนคนหนึ่งจะไปถึงได้`; } } },
+      { t: "ครองราชย์ต่อ แผ่นดินที่ได้มายังต้องรักษา", h: "เล่นต่อ · บททดสอบของผู้ปกครองใต้หล้า",
+        ok: { fn: s => { s.flags.emperor = true; s.flags.unifyRule = s.year; s.rank = 7; s.peakRank = 7; return "คุณขึ้นครองราชย์ แต่ไม่ยอมให้ใครจัดงานฉลองนาน ชายแดนเหนือยังมีชนเผ่าเร่ร่อน หัวเมืองไกลยังมีข้าหลวงที่ไม่เคยภักดีจริง การรักษาแผ่นดินอาจยากกว่าการรวมมันเสียอีก"; } } }
+    ] },
+
+  { id: "u_north_raid", repeat: 3, weight: 2.4, noCap: true, req: s => unifyRuling(s),
+    badge: "ใต้หล้า · ชายแดนเหนือ", title: "ชนเผ่าเร่ร่อนบุกข้ามชายแดน",
+    body: "ม้าเร็วนำข่าวมาว่าชนเผ่าเร่ร่อนนับหมื่นข้ามแนวป้อมทางเหนือ เผาหมู่บ้านและต้อนผู้คนไปเป็นทาส พวกเขาเชื่อว่าราชวงศ์ใหม่ยังไม่มั่นคงพอจะตอบโต้",
+    choices: [
+      { t: "ยกทัพหลวงไปตีกลับถึงทุ่งหญ้า", h: "วัดนำทัพ · ใช้ทหาร · แพ้อาจเสียเมืองเหนือ", chk: { st: ["command"], dc: 60 },
+        ok: { txt: "ทัพหลวงไล่ตีจนชนเผ่าแตกกระเจิงกลับไปถึงทุ่งหญ้า หัวหน้าเผ่าส่งม้าดีหลายร้อยตัวมาขอขมา", fame: 6, st: { command: 2 }, troops: -0.05 },
+        fail: { txt: "ทัพหลวงติดหิมะกลางทุ่ง ถูกตีตัดเสบียงจนต้องถอย", troops: -0.12, fn: (s, r) => { const c = loseCityToRebels(s, c => NORTHISH(c.id)); if (c) r.extra.push(`${cn(c.id)}ถูกชนเผ่ายึดเป็นฐาน ต้องยกทัพไปยึดคืน`); } } },
+      { t: "สร้างป้อมและกำแพงตลอดแนวชายแดน", h: "เสียเงิน 80 · ปลอดภัย", need: s => s.gold >= 80,
+        ok: { txt: "แรงงานนับแสนสร้างป้อมเรียงรายตามแนวเขา ชนเผ่าปล้นได้เพียงหมู่บ้านนอกกำแพงแล้วถอยกลับไป", gold: -80, fame: 2 } },
+      { t: "ส่งราชธิดาไปอภิเษกผูกไมตรี", h: "วัดเสน่ห์ · สงบแต่เสียหน้า", chk: { st: ["charisma"], dc: 55 },
+        ok: { txt: "หัวหน้าเผ่ารับราชธิดาเป็นชายาและสาบานเป็นเขยของราชวงศ์ ชายแดนสงบไปอีกหลายปี", fame: -1, st: { charisma: 2 } },
+        fail: { txt: "ชนเผ่ารับของกำนัลแล้วบุกต่อในฤดูหนาวถัดมา ราชสำนักพากันซุบซิบว่าฮ่องเต้อ่อนแอ", fame: -4 } }
+    ] },
+
+  { id: "u_peasants", repeat: 3, weight: 2.2, noCap: true, req: s => unifyRuling(s),
+    badge: "ใต้หล้า · ภาษีและไร่นา", title: "ชาวนาลุกฮือเพราะภาษีสงคราม",
+    body: "ภาษีที่เก็บไว้เลี้ยงทัพในยุคสงครามยังไม่เคยลด ชาวนาหลายหัวเมืองทิ้งนาไปรวมตัวในป่า มีคนตั้งตัวเป็นผู้นำกบฏและประกาศว่าฟ้าลิขิตกำลังจะเปลี่ยนอีกครั้ง",
+    choices: [
+      { t: "ประกาศลดภาษีทั่วแผ่นดินสามปี", h: "เสียเงิน 60 · ชื่อเสียง +", need: s => s.gold >= 60,
+        ok: { txt: "ข่าวลดภาษีไปถึงหมู่บ้านเร็วกว่าทัพใด ๆ ชาวนากลับไปทำนา ผู้นำกบฏถูกลูกน้องมัดตัวมาส่งเอง", gold: -60, fame: 5, st: { politics: 2 } } },
+      { t: "ส่งข้าหลวงตงฉินไปสอบสวนขุนนางกินเมือง", h: "วัดสติปัญญา", chk: { st: ["strategy", "politics"], dc: 55 },
+        ok: { txt: "ข้าหลวงพบว่าภาษีครึ่งหนึ่งเข้ากระเป๋าขุนนางท้องถิ่น การลงโทษอย่างเปิดเผยทำให้ชาวบ้านพากันสรรเสริญ", fame: 4, gold: 30 },
+        fail: { txt: "ข้าหลวงถูกติดสินบนและรายงานว่าทุกอย่างเรียบร้อย กบฏลุกลามจนยึดหัวเมืองได้", fn: (s, r) => { const c = loseCityToRebels(s); if (c) r.extra.push(`${cn(c.id)}ตกเป็นของกบฏชาวนา`); } } },
+      { t: "ส่งทัพไปปราบให้สิ้นซาก", h: "ใช้ทหาร · ชื่อเสียง −",
+        ok: { txt: "กบฏถูกปราบราบคาบ แต่หมู่บ้านที่ถูกเผายังเป็นเรื่องเล่าขานไปอีกนาน", troops: -0.06, fame: -4, st: { command: 1 } } }
+    ] },
+
+  { id: "u_governor", repeat: 2, weight: 1.8, noCap: true, req: s => unifyRuling(s) && realmSize() >= 8,
+    badge: "ใต้หล้า · หัวเมืองไกล", title: "ข้าหลวงหัวเมืองไกลไม่ยอมเข้าเฝ้า",
+    body: "ข้าหลวงที่เคยเป็นแม่ทัพของแคว้นเก่าส่งแต่ของบรรณาการ ไม่ยอมเดินทางมาเข้าเฝ้าสามปีติดกัน ได้ข่าวว่าเขาสะสมทหารและให้ลูกน้องเรียกตัวเองว่า \"นายท่าน\"",
+    choices: [
+      { t: "เรียกตัวเข้าเมืองหลวงแล้วปลดอย่างนุ่มนวล", h: "วัดการเมือง · พลาดอาจเสียเมือง", chk: { st: ["politics"], dc: 58 },
+        ok: { txt: "คุณพระราชทานยศสูงและบ้านหลังใหญ่ในเมืองหลวงให้ เขาไม่มีทางปฏิเสธ และไม่มีทหารให้สั่งอีกต่อไป", fame: 3, st: { politics: 2 } },
+        fail: { txt: "เขาอ่านเกมออก ปิดประตูเมืองแล้วประกาศตั้งตัวเป็นอิสระ", fn: (s, r) => { const c = loseCityToRebels(s); if (c) r.extra.push(`${cn(c.id)}แยกตัวเป็นอิสระ ต้องยกทัพไปยึดคืน`); } } },
+      { t: "ส่งทัพไปจับตัวทันที", h: "ใช้ทหาร · แน่นอนแต่ขุนนางหวาดกลัว",
+        ok: { txt: "ทัพหลวงล้อมเมืองก่อนที่เขาจะตั้งตัวทัน ข้าหลวงหัวเมืองอื่น ๆ เห็นแล้วพากันส่งบรรณาการเพิ่มเป็นสองเท่า", troops: -0.04, gold: 20, fame: -1 } },
+      { t: "ปล่อยไว้ ตราบที่เขายังส่งบรรณาการ", h: "",
+        ok: { txt: "บรรณาการยังมาตามกำหนด แต่ทุกปีหีบจะเบาลงนิดหนึ่ง", gold: 10 } }
+    ] },
+
+  { id: "u_court", repeat: 3, weight: 2, noCap: true, req: s => unifyRuling(s),
+    badge: "ใต้หล้า · ราชสำนัก", title: "ขุนนางสองฝ่ายแย่งอำนาจในราชสำนัก",
+    body: "ฝ่ายขุนพลที่ร่วมรบมาตั้งแต่ต้นกับฝ่ายบัณฑิตที่ดูแลบ้านเมืองยามสงบ ถวายฎีกาโจมตีกันทุกเช้า ใครชนะครั้งนี้จะกำหนดทิศของราชวงศ์ไปอีกนาน",
+    choices: [
+      { t: "เข้าข้างฝ่ายขุนพล", h: "วรยุทธ์/นำทัพ + · บัณฑิตไม่พอใจ",
+        ok: { txt: "ขุนพลได้คุมทั้งทัพและคลัง ทหารรักฮ่องเต้ แต่บัณฑิตหลายคนลาออกกลับบ้านเกิด", st: { command: 2, politics: -1 }, troops: 0.05 } },
+      { t: "เข้าข้างฝ่ายบัณฑิต", h: "การเมือง + · ขุนพลไม่พอใจ",
+        ok: { txt: "บัณฑิตปฏิรูปการสอบเข้ารับราชการ คนเก่งจากทั่วแผ่นดินหลั่งไหลเข้าเมืองหลวง แต่ขุนพลบางคนเริ่มพูดถึง \"วันเก่า ๆ\"", st: { politics: 2, command: -1 }, gold: 25 } },
+      { t: "ถ่วงดุลให้ทั้งสองฝ่ายต้องพึ่งคุณ", h: "วัดสติปัญญา", chk: { st: ["strategy"], dc: 60 },
+        ok: { txt: "คุณให้ตำแหน่งสลับกันไปมาจนไม่มีฝ่ายไหนกล้าทำอะไรโดยไม่ถามคุณก่อน", st: { strategy: 2 }, fame: 3 },
+        fail: { txt: "ทั้งสองฝ่ายรู้ทันและหันมาร่วมมือกันกดดันคุณแทน", fame: -3 } }
+    ] },
+
+  { id: "u_successor", repeat: 2, weight: 1.8, noCap: true, req: s => unifyRuling(s) && s.age >= 45 && heirCands(s).length >= 2,
+    badge: "ใต้หล้า · รัชทายาท", title: "องค์ชายแย่งตำแหน่งรัชทายาท",
+    body: s => { const cs = heirCands(s); return `${cs[0].name}กับ${cs[1].name}ต่างมีขุนนางหนุนหลัง ฝ่ายหนึ่งอ้างความเป็นพี่ อีกฝ่ายอ้างความสามารถ ขุนนางเริ่มเลือกข้าง และในวังเริ่มมีคนชิมอาหารก่อนเสวยทุกมื้อ`; },
+    choices: [
+      { t: "ประกาศแต่งตั้งรัชทายาทให้ชัดตอนนี้เลย", h: "สงบลง · เสน่ห์ +", ok: { txt: "คุณประกาศกลางท้องพระโรงพร้อมพระราชโองการ ฝ่ายที่แพ้ก้มหัวรับ อย่างน้อยก็ต่อหน้า", st: { charisma: 2 }, fame: 2 } },
+      { t: "ส่งทั้งสองไปครองหัวเมืองคนละทิศ", h: "วัดการเมือง · ห่างกันไว้ก่อน", chk: { st: ["politics"], dc: 52 },
+        ok: { txt: "ระยะทางพันลี้ทำให้ทั้งคู่ยุ่งกับงานบ้านเมืองจนไม่มีเวลาวางแผนร้ายต่อกัน", st: { politics: 2 } },
+        fail: { txt: "แต่ละคนใช้หัวเมืองที่ได้รับสะสมกำลัง ข่าวลือเรื่องสงครามกลางเมืองเริ่มดังขึ้น", fame: -3 } },
+      { t: "ปล่อยให้พิสูจน์ตัวเอง", h: "",
+        ok: { txt: "การแข่งขันทำให้ทั้งคู่เก่งขึ้น และทำให้คุณนอนไม่หลับมากขึ้นด้วย", st: { health: -3 } } }
+    ] },
+
+  { id: "u_project", repeat: 3, weight: 1.6, noCap: true, req: s => unifyRuling(s),
+    badge: "ใต้หล้า · มรดกของราชวงศ์", title: "จะทิ้งอะไรไว้ให้แผ่นดิน",
+    body: "บ้านเมืองสงบพอจะคิดถึงอนาคตไกล ๆ แล้ว เสนาบดีถวายโครงการใหญ่สามอย่าง แต่ท้องพระคลังพอทำได้ทีละโครงการ",
+    choices: [
+      { t: "ขุดคลองใหญ่เชื่อมเหนือกับใต้", h: "เสียเงิน 150 · ชื่อเสียง ++", need: s => s.gold >= 150,
+        ok: { txt: "เรือบรรทุกข้าวจากใต้ล่องขึ้นเหนือได้ทั้งปี ชาวบ้านเรียกคลองนี้ตามชื่อราชวงศ์ของคุณ", gold: -150, fame: 12, fn: (s, r) => { citiesOf("player").forEach(c => { c.pop = Math.round(c.pop * 1.03); }); r.extra.push("ประชากรทั่วแผ่นดิน +3%"); } } },
+      { t: "รวบรวมพงศาวดารยุคสงคราม", h: "เสียเงิน 40 · สติปัญญา +", need: s => s.gold >= 40,
+        ok: { txt: "บัณฑิตร้อยคนใช้เวลาสิบปีเรียบเรียงเรื่องราวตั้งแต่โพกผ้าเหลืองจนถึงวันรวมแผ่นดิน ชื่อตระกูลของคุณอยู่ในบทสุดท้าย", gold: -40, fame: 6, st: { strategy: 2 } } },
+      { t: "สร้างพระราชวังที่ยิ่งใหญ่ที่สุดในประวัติศาสตร์", h: "เสียเงิน 120 · ชื่อเสียง + · ชาวบ้านเหนื่อย", need: s => s.gold >= 120,
+        ok: { txt: "ทูตต่างแดนยืนอ้าปากค้างหน้าประตูวัง แต่แรงงานที่ถูกเกณฑ์มาก็สาปแช่งอยู่เงียบ ๆ", gold: -120, fame: 5, fn: (s, r) => { citiesOf("player").forEach(c => { c.order = clamp(c.order - 5, 0, 100); }); r.extra.push("ความสงบทุกหัวเมือง −5"); } } }
+    ] },
+
+  { id: "u_abdicate", repeat: 4, weight: 1.4, noCap: true,
+    req: s => unifyRuling(s) && s.age >= 55 && s.year - s.flags.unifyRule >= 3,
+    badge: "ใต้หล้า · ปลายรัชกาล", title: "ถึงเวลาส่งมอบใต้หล้าหรือยัง",
+    body: s => `คุณครองราชย์มา ${s.year - s.flags.unifyRule} ปี ผมขาวเต็มศีรษะ ทุกเช้ายังต้องอ่านฎีกาเป็นตั้ง ขุนนางเก่าแก่คนหนึ่งกราบทูลเบา ๆ ว่าราชวงศ์ที่ยั่งยืนคือราชวงศ์ที่ส่งมอบอำนาจได้อย่างสงบ`,
+    choices: [
+      { t: "สละราชสมบัติ ปิดตำนานอย่างสง่างาม", h: `จบเรื่อง · ฉากจบผู้รวมแผ่นดิน · คะแนนราชวงศ์ +${SEAL_BONUS}`,
+        ok: { fn: s => { sealLegend(s, "abdicate"); return "คุณถอดมงกุฎวางลงบนโต๊ะทองด้วยมือตัวเอง ทั้งท้องพระโรงเงียบกริบ ก่อนที่เสียงถวายพระพรจะดังขึ้นพร้อมกัน"; } } },
+      { t: "ยังไม่ถึงเวลา", h: "ครองราชย์ต่อ", ok: { txt: "คุณพับฎีกาเก็บแล้วหยิบฉบับถัดไปขึ้นมาอ่าน", st: { health: -1 } } }
+    ] }
+];
+UNIFY_CARDS.forEach(e => { if (e.id !== "u_unify") e.prio = s => unifyRuling(s) ? 0.35 : 0; });
+POOL_EVENTS.push(...UNIFY_CARDS);
+
+/* แปลง gold/troops ให้เข้ารูปแบบของเอนจิน (แบบเดียวกับ cards11) */
+UNIFY_CARDS.forEach(ev => ev.choices.forEach(c => ["ok", "fail"].forEach(k => {
+  const o = c[k]; if (!o) return;
+  const g = o.gold, tp = o.troops, f0 = o.fn;
+  if (g == null && tp == null) return;
+  delete o.gold; delete o.troops;
+  o.fn = (s, r) => {
+    const t = f0 ? f0(s, r) : null;
+    if (g) { s.gold = Math.max(0, s.gold + g); r.extra.push(`${g > 0 ? "ได้" : "เสีย"}เงิน ${Math.abs(g)} ตำลึง`); }
+    if (tp && s.troops > 0) { const n = Math.round(s.troops * tp); s.troops = Math.max(0, s.troops + n); r.extra.push(`ทหาร ${n > 0 ? "+" : ""}${fmt(n)} นาย`); }
+    return t;
+  };
+})));
+
 /* ===================================================================
  * SYSTEMS — ชื่อเสียง, เกียรติยศตระกูล, ทรัพยากรแต่ละสาย, คำสั่งประจำช่วง
  * =================================================================== */
@@ -8164,7 +8310,7 @@ function defaultHeir(s, cs) {
   return grown[0] || g.slice().sort((a, b) => age(b) - age(a))[0];
 }
 function heirInfo(s, result) {
-  if (s.daily || !s.children.length) return null;
+  if (s.daily || !s.children.length || s.flags.legendSealed) return null;
   const cs = heirCands(s);
   if (!cs.length) return null;
   /* ลูกที่ถูกเลือกย้ายไปไว้หน้าสุด เพื่อให้บทส่งท้ายรุ่นลูกเล่าตรงกัน */
@@ -8816,6 +8962,10 @@ function dynTick(s) {
     s.deeds.push(Y(s) + ` รวมแผ่นดินทั้ง ${own.length} หัวเมืองเป็นหนึ่ง`);
     addLog(s, `ทั้ง ${own.length} หัวเมืองชักธงตระกูล${s.surname} แผ่นดินรวมเป็นหนึ่งแล้ว`, true);
   }
+  /* ครองครบแล้ว → ให้เลือกปิดตำนานหรือครองราชย์ต่อ (ครั้งเดียวต่อรุ่น) */
+  if (!s.flags.unifyAsked && s.alive && own.length >= Object.keys(CITY).length && typeof ALL_EVENTS !== "undefined" && ALL_EVENTS.u_unify) {
+    s.flags.unifyAsked = true; s.nextEvent = "u_unify";
+  }
   if (!s.flags.heldNorth && own.filter(id => NORTH_CITIES.includes(id)).length >= NEED_NORTH) {
     s.flags.heldNorth = true; s.deeds.push(Y(s) + " ครองแผ่นดินเหนือ");
     addLog(s, `ธงตระกูล${s.surname}โบกสะบัดทั่วแผ่นดินเหนือ`, true);
@@ -8832,7 +8982,8 @@ function dynSettle(s, gen) {
   const held = Object.assign({}, (s.dynasty && s.dynasty.held) || {}, s.held || {});
   const d = { gen, held };
   const fresh = DYN_GOALS.filter(g => !prev.includes(g.id) && g.test(s, d));
-  return { goals: prev.concat(fresh.map(g => g.id)), fresh, pts: fresh.reduce((a, g) => a + g.pts, 0), held };
+  const seal = s.flags && s.flags.legendSealed ? SEAL_BONUS : 0;
+  return { goals: prev.concat(fresh.map(g => g.id)), fresh, pts: fresh.reduce((a, g) => a + g.pts, 0) + seal, held, seal };
 }
 
 /* แผงเป้าหมายราชวงศ์ (ใช้ในหน้าตัวละครและหน้าจบ) */
@@ -9421,8 +9572,9 @@ function renderHeir(s, r) {
     const lt = legacyText(heir.inherit, heir.startYear);
     hn = (lt ? lt : "ทายาทเริ่มจากศูนย์ เพราะคุณไม่เหลือแผ่นดิน ทหาร หรือทรัพย์สินให้สืบทอด") + (ep.war ? " (ศึกชิงบัลลังก์ทำให้เสียหัวเมืองและทหารไปบางส่วน)" : "");
     if (!heir.inherit.cities.length && s.peakLands) hn += ` · ${s.name}เคยครอง ${s.peakLands} หัวเมือง แต่เสียไปหมดก่อนสิ้นใจ`;
-  } else if (!s.daily && s.children.length) {
-    hn = s.year + 1 > HEIR_LAST ? `เรื่องราวเดินมาถึงปลายราชวงศ์จิ้นแล้ว (ค.ศ. ${s.year}) ตระกูล${s.surname}ปิดฉากในฐานะ “${dynTitle(r.dyn.goals.length, r.dyn.goals.includes("unify"))}” ตลอด ${r.dyn.gen} รุ่น รวม ${r.dyn.total} คะแนน เริ่มชาติใหม่เพื่อสร้างราชวงศ์อีกครั้งได้` : "ลูกของคุณสิ้นชีพไปก่อนหมดแล้ว ตระกูลสายนี้จึงไม่มีผู้สืบต่อ";
+  } else if (s.flags.legendSealed || (!s.daily && s.children.length)) {
+    hn = s.flags.legendSealed ? `ตำนานของตระกูล${s.surname}ปิดฉากบนบัลลังก์มังกร ในฐานะ “${dynTitle(r.dyn.goals.length, r.dyn.goals.includes("unify"))}” ตลอด ${r.dyn.gen} รุ่น รวม ${r.dyn.total} คะแนน (รวมโบนัสปิดตำนาน +${SEAL_BONUS}) เริ่มชาติใหม่เพื่อสร้างราชวงศ์อีกครั้งได้`
+      : s.year + 1 > HEIR_LAST ? `เรื่องราวเดินมาถึงปลายราชวงศ์จิ้นแล้ว (ค.ศ. ${s.year}) ตระกูล${s.surname}ปิดฉากในฐานะ “${dynTitle(r.dyn.goals.length, r.dyn.goals.includes("unify"))}” ตลอด ${r.dyn.gen} รุ่น รวม ${r.dyn.total} คะแนน เริ่มชาติใหม่เพื่อสร้างราชวงศ์อีกครั้งได้` : "ลูกของคุณสิ้นชีพไปก่อนหมดแล้ว ตระกูลสายนี้จึงไม่มีผู้สืบต่อ";
   }
   $("heirNote").textContent = hn; $("heirNote").classList.toggle("hidden", !hn);
   /* เลือกได้ว่าลูกคนไหนสืบสกุล */
