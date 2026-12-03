@@ -8810,6 +8810,12 @@ function dynTick(s) {
   if (!own.length) return;
   s.held = s.held || {};
   own.forEach(id => s.held[id] = 1);
+  /* เดิมนับรวมแผ่นดินเฉพาะตอนยึดเมืองสุดท้ายด้วยการ์ดล้อมเมือง → ได้เมืองสุดท้ายจากการ์ดอื่นแล้วไม่นับ */
+  if (!s.flags.unifiedChina && own.length >= Object.keys(CITY).length) {
+    s.flags.unifiedChina = true; s.rank = 7; s.peakRank = 7;
+    s.deeds.push(Y(s) + ` รวมแผ่นดินทั้ง ${own.length} หัวเมืองเป็นหนึ่ง`);
+    addLog(s, `ทั้ง ${own.length} หัวเมืองชักธงตระกูล${s.surname} แผ่นดินรวมเป็นหนึ่งแล้ว`, true);
+  }
   if (!s.flags.heldNorth && own.filter(id => NORTH_CITIES.includes(id)).length >= NEED_NORTH) {
     s.flags.heldNorth = true; s.deeds.push(Y(s) + " ครองแผ่นดินเหนือ");
     addLog(s, `ธงตระกูล${s.surname}โบกสะบัดทั่วแผ่นดินเหนือ`, true);
